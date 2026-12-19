@@ -792,6 +792,160 @@
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
       #ambientCanvas { display: none; }
     }
+
+    /* ==================== LEADERBOARD (BXH) & TEACHER DASHBOARD ==================== */
+    .lb-card { margin-top: 22px; }
+    .lb-head {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
+    }
+    .lb-head h3 { font-size: 1.2rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .lb-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .lb-podium {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      align-items: end; margin: 14px 0 18px;
+    }
+    .pod-item {
+      padding: 16px 12px; border-radius: 18px; text-align: center;
+      background: var(--surface-soft); border: 1.5px solid var(--border);
+      position: relative; animation: staggerUp 0.55s var(--ease-out-expo) both;
+      transition: transform 0.25s var(--ease-spring);
+    }
+    .pod-item:hover { transform: translateY(-4px); }
+    .pod-1 {
+      order: 2; padding-top: 22px; padding-bottom: 20px;
+      background: linear-gradient(160deg, rgba(250, 204, 21, 0.22), var(--surface-solid) 72%);
+      border-color: rgba(234, 179, 8, 0.55);
+      box-shadow: 0 14px 32px -12px rgba(234, 179, 8, 0.35);
+    }
+    .pod-2 {
+      order: 1;
+      background: linear-gradient(160deg, rgba(148, 163, 184, 0.20), var(--surface-solid) 72%);
+      border-color: rgba(148, 163, 184, 0.50);
+    }
+    .pod-3 {
+      order: 3;
+      background: linear-gradient(160deg, rgba(249, 115, 22, 0.18), var(--surface-solid) 72%);
+      border-color: rgba(249, 115, 22, 0.45);
+    }
+    .pod-medal { font-size: 1.8rem; line-height: 1; display: block; margin-bottom: 6px; }
+    .pod-1 .pod-medal { font-size: 2.2rem; }
+    .pod-name { font-weight: 800; font-size: 0.94rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pod-cls { font-size: 0.76rem; color: var(--text-soft); font-family: var(--font-mono); }
+    .pod-score {
+      margin-top: 8px; font-family: var(--font-mono); font-size: 1.25rem; font-weight: 800;
+    }
+    .pod-time { font-size: 0.74rem; color: var(--text-soft); font-family: var(--font-mono); margin-top: 2px; }
+
+    .score-pass { color: var(--success) !important; font-weight: 800; }
+    .score-fail { color: var(--danger) !important; font-weight: 800; }
+
+    .tbl-wrap {
+      overflow-x: auto; border-radius: 14px; border: 1px solid var(--border);
+      background: var(--surface-solid);
+    }
+    .data-tbl { width: 100%; border-collapse: collapse; font-size: 0.87rem; text-align: left; }
+    .data-tbl th {
+      padding: 11px 12px; font-size: 0.76rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.03em; color: var(--text-soft);
+      background: var(--surface-soft); border-bottom: 1.5px solid var(--border);
+      white-space: nowrap;
+    }
+    .data-tbl td {
+      padding: 10px 12px; border-bottom: 1px solid var(--border);
+      vertical-align: middle; white-space: nowrap;
+    }
+    .data-tbl tr:last-child td { border-bottom: none; }
+    .data-tbl tbody tr { transition: background 0.16s; }
+    .data-tbl tbody tr:hover { background: var(--primary-soft); }
+    .data-tbl tbody tr.is-me {
+      background: linear-gradient(90deg, var(--primary-soft), var(--teal-soft));
+      font-weight: 700;
+    }
+    .rank-num {
+      display: inline-grid; place-items: center; min-width: 28px; height: 28px;
+      border-radius: 9px; font-family: var(--font-mono); font-weight: 800; font-size: 0.82rem;
+      background: var(--surface-soft); border: 1px solid var(--border);
+    }
+    .rank-1 { background: rgba(250, 204, 21, 0.25); border-color: #EAB308; color: #A16207; }
+    [data-theme="dark"] .rank-1 { color: #FDE047; }
+    .rank-2 { background: rgba(148, 163, 184, 0.25); border-color: #94A3B8; }
+    .rank-3 { background: rgba(249, 115, 22, 0.22); border-color: #F97316; color: #C2410C; }
+    [data-theme="dark"] .rank-3 { color: #FDBA74; }
+
+    /* Teacher Dashboard Screen */
+    .tc-wrap { padding: 24px 0 64px; }
+    .tc-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 18px;
+    }
+    .tc-kpi-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;
+      margin-bottom: 18px;
+    }
+    .tc-kpi {
+      padding: 16px; border-radius: 16px;
+      background: var(--surface); border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      animation: staggerUp 0.45s var(--ease-out-expo) both;
+    }
+    .tc-kpi small { display: block; font-size: 0.75rem; font-weight: 700; color: var(--text-soft); }
+    .tc-kpi strong { display: block; margin-top: 4px; font-family: var(--font-mono); font-size: 1.45rem; font-weight: 800; color: var(--primary); }
+    .tc-kpi span { font-size: 0.76rem; color: var(--text-muted); }
+
+    .tc-dist {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;
+      margin-top: 12px;
+    }
+    .tc-dist-col {
+      padding: 10px 12px; border-radius: 13px;
+      background: var(--surface-soft); border: 1px solid var(--border);
+    }
+    .tc-dist-top { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; margin-bottom: 6px; }
+    .tc-dist-bar { height: 7px; border-radius: 999px; background: var(--border); overflow: hidden; }
+    .tc-dist-fill { height: 100%; width: 0%; border-radius: 999px; transition: width 0.8s var(--ease-out-expo); }
+
+    .tc-filters {
+      display: grid; grid-template-columns: 1.3fr 0.8fr 0.9fr 0.9fr; gap: 10px;
+      margin: 16px 0;
+    }
+    .tc-pane[hidden] { display: none !important; }
+    .tc-cfg-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+      margin-bottom: 16px;
+    }
+    .tc-cfg-item {
+      padding: 14px 16px; border-radius: 14px;
+      background: var(--surface-soft); border: 1px solid var(--border);
+    }
+    .tc-cfg-item label { display: block; font-weight: 700; font-size: 0.86rem; margin-bottom: 6px; }
+
+    .key-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 10px; }
+    .key-pill {
+      padding: 9px 12px; border-radius: 11px;
+      background: var(--surface-soft); border: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 0.84rem; font-weight: 700;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    .teacher-pill-btn {
+      padding: 0 13px; width: auto; gap: 6px;
+      display: inline-flex; align-items: center; font-size: 0.82rem; font-weight: 800;
+      color: var(--primary); border-color: rgba(2, 132, 199, 0.38);
+      background: var(--primary-soft);
+    }
+
+    @media (max-width: 960px) {
+      .tc-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .tc-dist { grid-template-columns: repeat(2, 1fr); }
+      .tc-filters { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 680px) {
+      .lb-podium { grid-template-columns: 1fr; }
+      .pod-1, .pod-2, .pod-3 { order: initial; }
+      .tc-kpi-grid, .tc-filters, .tc-cfg-grid { grid-template-columns: 1fr; }
+    }
+
     @media print {
       .exam-topbar, .exam-beam, .bg-aurora, #ambientCanvas, #confettiCanvas,
       .res-actions, .seg-tabs, .icon-btn, .toast, .mob-nav-fab { display: none !important; }
@@ -828,6 +982,7 @@
             <button type="button" class="icon-btn" id="fxToggleBtn" title="Chuyển mức hiệu ứng (Cinematic / Nhẹ)">✨</button>
             <button type="button" class="icon-btn" id="soundBtn1" title="Bật/Tắt âm thanh hiệu ứng">🔊</button>
             <button type="button" class="icon-btn" id="openHistoryBtn" title="Lịch sử làm bài">📊</button>
+            <button type="button" class="icon-btn teacher-pill-btn" id="openTeacherBtn" title="Mở Chế độ Giáo viên (Bảng điểm, Thống kê, Sửa đề)">👨‍🏫 Giáo viên</button>
             <button type="button" class="icon-btn" id="openEditorBtn" title="Tùy chỉnh / Nạp đề JSON (chế độ giáo viên)" hidden>⚙️</button>
             <button type="button" class="icon-btn" id="themeBtn1" title="Chuyển Sáng/Tối">🌙</button>
           </div>
@@ -1061,11 +1216,32 @@
 
         <div class="res-actions">
           <button type="button" class="btn btn-primary" id="copyZaloBtn">📋 Copy phiếu điểm gửi Zalo</button>
+          <button type="button" class="btn btn-secondary" id="jumpLbBtn">🏆 Bảng xếp hạng</button>
           <button type="button" class="btn btn-secondary" id="printBtn">🖨️ In / Lưu PDF</button>
           <button type="button" class="btn btn-secondary" id="retakeBtn">🔄 Thi lại (Trộn đề mới)</button>
         </div>
       </div>
 
+      <!-- ==================== LEADERBOARD CARD ==================== -->
+      <div class="card lb-card" id="leaderboardCard">
+        <div class="lb-head">
+          <div>
+            <h3>🏆 Bảng Xếp Hạng Phòng Thi <span class="badge teal" id="lbSourceBadge">☁️ Google Sheets</span></h3>
+            <p id="lbMyRankTxt" style="font-size:0.86rem;color:var(--text-muted);margin-top:3px">Đang tải bảng xếp hạng...</p>
+          </div>
+          <div class="lb-controls">
+            <select id="lbClassFilter" class="field" style="width:auto;padding:7px 12px;font-size:0.84rem" aria-label="Lọc bảng xếp hạng theo lớp">
+              <option value="all">Tất cả các lớp</option>
+            </select>
+            <button type="button" class="btn btn-secondary btn-sm" id="lbRefreshBtn">🔄 Làm mới</button>
+          </div>
+        </div>
+        <div id="lbPodium" class="lb-podium"></div>
+        <div id="lbTableWrap"></div>
+        <div id="lbNote" style="margin-top:10px;font-size:0.8rem;color:var(--text-soft)"></div>
+      </div>
+
+      <div id="reviewSection">
       <div style="margin:24px 0 14px">
         <div class="seg-tabs" id="revFilter">
           <div class="seg-slider" id="revSlider"></div>
@@ -1076,7 +1252,145 @@
       </div>
 
       <div id="reviewBody"></div>
+      </div>
     </section>
+
+    <!-- ==================== SCREEN 4: TEACHER DASHBOARD ==================== -->
+    <section class="screen container tc-wrap" id="screenTeacher" hidden>
+      <div class="tc-topbar">
+        <div>
+          <span class="badge accent">👨‍🏫 CHẾ ĐỘ GIÁO VIÊN • TEACHER STUDIO</span>
+          <h2 style="font-size:1.55rem;font-weight:800;margin-top:6px">Quản Lý Phòng Thi &amp; Bảng Điểm Cả Lớp</h2>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <button type="button" class="btn btn-secondary btn-sm" id="tcCopyExamLinkBtn">🔗 Copy link gửi học sinh</button>
+          <button type="button" class="icon-btn" id="themeBtn4" title="Chuyển Sáng/Tối">🌙</button>
+          <button type="button" class="btn btn-primary btn-sm" id="tcExitBtn">← Về sảnh phòng thi</button>
+        </div>
+      </div>
+
+      <div style="margin-bottom:18px">
+        <div class="seg-tabs" id="tcTabs" role="tablist">
+          <div class="seg-slider" id="tcSlider"></div>
+          <button type="button" class="seg-tab on" data-tc="scores">📊 Bảng điểm &amp; Thống kê</button>
+          <button type="button" class="seg-tab" data-tc="config">⚙️ Đề thi &amp; Cài đặt</button>
+          <button type="button" class="seg-tab" data-tc="key">🔑 Đáp án chuẩn</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: SCORES & ANALYTICS -->
+      <div class="tc-pane" id="tcPaneScores">
+        <div class="tc-kpi-grid" id="tcKpis"></div>
+
+        <div class="card" style="margin-bottom:18px;padding:20px">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <div>
+              <h3 style="font-size:1.02rem;font-weight:800">📈 Phổ điểm lớp học</h3>
+              <span id="tcSyncStatus" style="font-size:0.8rem;color:var(--text-soft)">Chưa tải dữ liệu</span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn btn-primary btn-sm" id="tcRefreshBtn">🔄 Tải lại từ Google Sheets</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="tcExportCsvBtn">📥 Xuất Excel (CSV)</button>
+            </div>
+          </div>
+          <div class="tc-dist" id="tcDist"></div>
+        </div>
+
+        <div class="card" style="padding:20px">
+          <h3 style="font-size:1.02rem;font-weight:800">📋 Danh sách bài nộp chi tiết</h3>
+          <div class="tc-filters">
+            <input type="text" class="field" id="tcSearchName" placeholder="🔍 Tìm tên học sinh hoặc mã đề..." />
+            <select class="field" id="tcFilterClass"><option value="all">Tất cả lớp</option></select>
+            <select class="field" id="tcFilterScore">
+              <option value="all">Mọi mức điểm</option>
+              <option value="pass">🟢 Đạt (≥ 5,0đ)</option>
+              <option value="fail">🔴 Chưa đạt (&lt; 5,0đ)</option>
+              <option value="warn">⚠️ Có chuyển tab</option>
+            </select>
+            <select class="field" id="tcSortBy">
+              <option value="latest">Sắp xếp: Mới nhất</option>
+              <option value="scoreDesc">Điểm: Cao → Thấp</option>
+              <option value="scoreAsc">Điểm: Thấp → Cao</option>
+              <option value="tabDesc">Chuyển tab nhiều nhất</option>
+            </select>
+          </div>
+          <div id="tcTableWrap"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: EXAM & ROOM SETTINGS -->
+      <div class="tc-pane" id="tcPaneConfig" hidden>
+        <div class="card" style="margin-bottom:18px">
+          <h3 style="font-size:1.08rem;font-weight:800;margin-bottom:12px">🛠️ Cấu hình phòng thi trực tiếp</h3>
+          <div class="tc-cfg-grid">
+            <div class="tc-cfg-item">
+              <label for="tcDurationIn">⏱️ Thời gian làm bài (phút)</label>
+              <input type="number" class="field" id="tcDurationIn" min="1" max="180" value="45" />
+            </div>
+            <div class="tc-cfg-item">
+              <label for="tcMaxLeaveIn">🛡️ Tự nộp bài sau N lần chuyển tab (0 = chỉ cảnh báo)</label>
+              <input type="number" class="field" id="tcMaxLeaveIn" min="0" max="20" value="0" />
+            </div>
+            <div class="tc-cfg-item">
+              <label class="toggle-lbl" style="margin:0">
+                <input type="checkbox" id="tcShowLbChk" checked />
+                <span>🏆 Hiển thị Bảng xếp hạng sau khi học sinh nộp bài</span>
+              </label>
+            </div>
+            <div class="tc-cfg-item">
+              <label class="toggle-lbl" style="margin:0">
+                <input type="checkbox" id="tcShowRevChk" checked />
+                <span>💡 Cho phép học sinh xem đáp án &amp; lời giải sau khi nộp</span>
+              </label>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="tcSaveCfgBtn">💾 Lưu cấu hình phòng thi</button>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+            <h3 style="font-size:1.08rem;font-weight:800">📝 Trình soạn thảo đề thi (JSON)</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn btn-secondary btn-sm" id="tcLoadMathBtn">📐 Nạp Toán 10</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="tcLoadPhysBtn">⚡ Nạp Vật Lí 10</button>
+              <button type="button" class="btn btn-primary btn-sm" id="tcApplyJsonBtn">💾 Áp dụng đề</button>
+            </div>
+          </div>
+          <textarea id="tcJsonArea" class="field" rows="15" style="font-family:var(--font-mono);font-size:0.8rem;line-height:1.45"></textarea>
+          <div id="tcJsonErr" class="form-err" hidden></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: ANSWER KEY -->
+      <div class="tc-pane" id="tcPaneKey" hidden>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+            <div>
+              <h3 id="tcKeyTitle" style="font-size:1.1rem;font-weight:800">🔑 Bảng đáp án chuẩn</h3>
+              <p style="font-size:0.83rem;color:var(--text-soft)">Hiển thị theo thứ tự gốc của bộ đề đang chọn</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="tcPrintKeyBtn">🖨️ In bảng đáp án</button>
+          </div>
+          <div id="tcKeyBody"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== MODAL: TEACHER LOGIN ==================== -->
+  <div class="modal-bg" id="teacherLoginModal" hidden role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width:440px">
+      <h3>👨‍🏫 Đăng nhập Chế độ Giáo viên</h3>
+      <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:14px">
+        Nhập mã giáo viên để xem bảng điểm cả lớp, thống kê phổ điểm, đáp án chuẩn và chỉnh sửa đề thi.
+      </p>
+      <input type="password" class="field" id="teacherPinIn" placeholder="Nhập mã giáo viên (mặc định: giaovien)" autocomplete="off" />
+      <div class="form-err" id="teacherPinErr" hidden></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="cancelTeacherLoginBtn">Đóng</button>
+        <button type="button" class="btn btn-primary" id="confirmTeacherLoginBtn">🔓 Vào phòng giáo viên</button>
+      </div>
+    </div>
   </div>
 
   <!-- ==================== MODAL: CONFIRM SUBMIT ==================== -->
@@ -1137,8 +1451,17 @@
     // thì mới hiện nút ⚙️ sửa/nạp đề. HÃY ĐỔI MÃ NÀY. Để "" để tắt hẳn chế độ giáo viên.
     const ADMIN_CODE = "giaovien";
     // Tự nộp bài khi rời màn hình thi đủ N lần. 0 = chỉ cảnh báo & ghi nhận, không tự nộp.
-    const AUTO_SUBMIT_AFTER_LEAVES = 0;
-    const ADMIN_MODE = (() => {
+    const CFG_KEY = "exampulse_teacher_cfg_v1";
+    let teacherSettings = (() => {
+      try {
+        const s = JSON.parse(localStorage.getItem(CFG_KEY) || "null");
+        return Object.assign({ showLeaderboard: true, showReview: true, maxLeaves: 0 }, s || {});
+      } catch (e) { return { showLeaderboard: true, showReview: true, maxLeaves: 0 }; }
+    })();
+    function saveTeacherSettings() {
+      try { localStorage.setItem(CFG_KEY, JSON.stringify(teacherSettings)); } catch (e) {}
+    }
+    let teacherUnlocked = (() => {
       try { return !!ADMIN_CODE && new URLSearchParams(location.search).get('admin') === ADMIN_CODE; }
       catch (e) { return false; }
     })();
@@ -1539,7 +1862,7 @@
     }
 
     /* ==================== SMOOTH SCREEN SWITCHER ==================== */
-    const SCREENS = { start: $('screenStart'), exam: $('screenExam'), result: $('screenResult') };
+    const SCREENS = { start: $('screenStart'), exam: $('screenExam'), result: $('screenResult'), teacher: $('screenTeacher') };
     let currentScreenKey = 'start';
 
     function switchScreen(nextKey, afterReveal) {
@@ -1678,9 +2001,9 @@
       document.documentElement.setAttribute('data-theme', theme);
       try { localStorage.setItem('exampulse_theme', theme); } catch (e) {}
       const ico = theme === 'dark' ? '☀️' : '🌙';
-      ['themeBtn1', 'themeBtn2', 'themeBtn3'].forEach((id) => { if ($(id)) $(id).textContent = ico; });
+      ['themeBtn1', 'themeBtn2', 'themeBtn3', 'themeBtn4'].forEach((id) => { if ($(id)) $(id).textContent = ico; });
     }
-    ['themeBtn1', 'themeBtn2', 'themeBtn3'].forEach((id) => {
+    ['themeBtn1', 'themeBtn2', 'themeBtn3', 'themeBtn4'].forEach((id) => {
       $(id).addEventListener('click', () => {
         sfx.tap();
         applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
@@ -1732,7 +2055,7 @@
 
     // JSON Editor Modal
     $('openEditorBtn').addEventListener('click', () => {
-      if (!ADMIN_MODE) return;
+      if (!teacherUnlocked) return;
       $('jsonEditor').value = JSON.stringify(examConfig, null, 2);
       $('editorErr').hidden = true;
       $('editorModal').hidden = false;
@@ -1783,7 +2106,7 @@
     }
 
     $('applyJsonBtn').addEventListener('click', () => {
-      if (!ADMIN_MODE) return;
+      if (!teacherUnlocked) return;
       try {
         const parsed = JSON.parse($('jsonEditor').value);
         const problem = validateExam(parsed);
@@ -1984,7 +2307,7 @@
       $('hudWarn').hidden = false;
       $('hudWarn').textContent = `⚠️ Rời tab: ${session.tabSwitches}`;
       saveAutoSession();
-      if (AUTO_SUBMIT_AFTER_LEAVES > 0 && session.tabSwitches >= AUTO_SUBMIT_AFTER_LEAVES) {
+      if (teacherSettings.maxLeaves > 0 && session.tabSwitches >= teacherSettings.maxLeaves) {
         showToast(`🛡️ Rời màn hình thi ${session.tabSwitches} lần — hệ thống tự động nộp bài.`);
         gradeAndShowResult('leave');
       }
@@ -2420,7 +2743,9 @@
 
       saveHistory({
         title: examConfig.title, name: session.name, cls: session.cls, code: session.code,
-        score: totalScore, date: new Date().toLocaleString('vi-VN')
+        score: totalScore, p1: p1Score, p2: p2Score, p3: p3Score,
+        timeUsed: formatTime(usedSec), tabSwitches: session.tabSwitches,
+        date: new Date().toLocaleString('vi-VN')
       });
 
       $('resStatusBadge').textContent = autoSubmitted === 'leave' ? '🛡️ ĐÃ TỰ ĐỘNG NỘP BÀI — RỜI MÀN HÌNH THI QUÁ SỐ LẦN CHO PHÉP'
@@ -2445,8 +2770,14 @@
       $('resP3Bar').style.width = '0%';
       $('resTotalScore').textContent = '0,00';
 
-      renderReview('all');
+      $('reviewSection').hidden = !teacherSettings.showReview;
+      $('leaderboardCard').hidden = !teacherSettings.showLeaderboard;
+      $('jumpLbBtn').hidden = !teacherSettings.showLeaderboard;
+      if (teacherSettings.showReview) renderReview('all');
       sendToGoogleSheetsIfConfigured(lastResult);
+      if (teacherSettings.showLeaderboard) {
+        loadLeaderboard(true);
+      }
 
       switchScreen('result', () => {
         const revActive = $('revFilter').querySelector('.seg-tab.on');
@@ -2618,7 +2949,502 @@
       }
     });
 
-    if (ADMIN_MODE) $('openEditorBtn').hidden = false;
+
+    /* ==================== LEADERBOARD & GOOGLE SHEETS SYNC (doGet) ==================== */
+    let cachedSheetRows = [];
+    let sheetFetchMode = 'pending'; // 'sheet' | 'local' | 'pending'
+
+    function parseTimeToSec(str) {
+      if (!str) return 999999;
+      const m = String(str).match(/(\d+)\s*:\s*(\d+)/);
+      return m ? parseInt(m[1], 10) * 60 + parseInt(m[2], 10) : 999999;
+    }
+
+    function localHistoryAsRows() {
+      return loadHistory().map((h) => ({
+        timestamp: h.date || '',
+        name: h.name || '',
+        cls: h.cls || '',
+        code: h.code || '',
+        totalScore: Number(h.score) || 0,
+        p1: Number(h.p1) || 0,
+        p2: Number(h.p2) || 0,
+        p3: Number(h.p3) || 0,
+        timeUsed: h.timeUsed || '',
+        tabSwitches: Number(h.tabSwitches) || 0
+      }));
+    }
+
+    async function fetchSheetRecords() {
+      if (!APPS_SCRIPT_URL) {
+        sheetFetchMode = 'local';
+        cachedSheetRows = localHistoryAsRows();
+        return { source: 'local', rows: cachedSheetRows };
+      }
+      try {
+        const ctrl = new AbortController();
+        const tid = setTimeout(() => ctrl.abort(), 8000);
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=leaderboard&t=${Date.now()}`, {
+          method: 'GET',
+          signal: ctrl.signal
+        });
+        clearTimeout(tid);
+        const text = await res.text();
+        const json = JSON.parse(text);
+        if (json && Array.isArray(json.rows)) {
+          sheetFetchMode = 'sheet';
+          cachedSheetRows = json.rows.map((r) => ({
+            timestamp: String(r.timestamp || ''),
+            name: String(r.name || ''),
+            cls: String(r.cls || ''),
+            code: String(r.code || ''),
+            totalScore: Number(String(r.totalScore).replace(',', '.')) || 0,
+            p1: Number(String(r.p1).replace(',', '.')) || 0,
+            p2: Number(String(r.p2).replace(',', '.')) || 0,
+            p3: Number(String(r.p3).replace(',', '.')) || 0,
+            timeUsed: String(r.timeUsed || ''),
+            tabSwitches: Number(r.tabSwitches) || 0
+          }));
+          return { source: 'sheet', rows: cachedSheetRows };
+        }
+        throw new Error('Dữ liệu chưa có doGet JSON');
+      } catch (err) {
+        sheetFetchMode = 'local';
+        cachedSheetRows = localHistoryAsRows();
+        return { source: 'local', rows: cachedSheetRows, err: err.message };
+      }
+    }
+
+    function mergeCurrentResultIntoRows(rows) {
+      const list = rows.map((r) => ({ ...r, isMe: false }));
+      if (!lastResult) return list;
+      const myTime = formatTime(lastResult.usedSec);
+      const matchIdx = list.findIndex((r) =>
+        r.name.trim().toLowerCase() === lastResult.name.trim().toLowerCase() &&
+        r.cls.trim().toLowerCase() === lastResult.cls.trim().toLowerCase() &&
+        String(r.code) === String(lastResult.code) &&
+        Math.abs(r.totalScore - lastResult.totalScore) < 0.02
+      );
+      if (matchIdx >= 0) {
+        list[matchIdx].isMe = true;
+      } else {
+        list.push({
+          timestamp: new Date().toLocaleString('vi-VN'),
+          name: lastResult.name,
+          cls: lastResult.cls,
+          code: lastResult.code,
+          totalScore: lastResult.totalScore,
+          p1: lastResult.p1Score,
+          p2: lastResult.p2Score,
+          p3: lastResult.p3Score,
+          timeUsed: myTime,
+          tabSwitches: lastResult.tabSwitches,
+          isMe: true
+        });
+      }
+      return list;
+    }
+
+    function sortRanked(rows) {
+      return [...rows].sort((a, b) => {
+        if (b.totalScore !== a.totalScore) return b.totalScore - a.totalScore;
+        const ta = parseTimeToSec(a.timeUsed), tb = parseTimeToSec(b.timeUsed);
+        if (ta !== tb) return ta - tb;
+        return (a.tabSwitches || 0) - (b.tabSwitches || 0);
+      });
+    }
+
+    async function loadLeaderboard(afterSubmitDelay = false) {
+      $('lbMyRankTxt').textContent = '⏳ Đang đồng bộ bảng xếp hạng...';
+      $('lbPodium').innerHTML = '';
+      $('lbTableWrap').innerHTML = '';
+      if (afterSubmitDelay && APPS_SCRIPT_URL) {
+        await new Promise((res) => setTimeout(res, 1400));
+      }
+      const data = await fetchSheetRecords();
+      const merged = mergeCurrentResultIntoRows(data.rows);
+      renderLeaderboardUI(merged, data.source);
+    }
+
+    function renderLeaderboardUI(allRows, source) {
+      const badge = $('lbSourceBadge');
+      badge.textContent = source === 'sheet' ? '☁️ Trực tuyến • Google Sheets' : '💻 BXH trên thiết bị này';
+      badge.className = source === 'sheet' ? 'badge teal' : 'badge accent';
+
+      // Populate class filter
+      const sel = $('lbClassFilter');
+      const prevVal = sel.value;
+      const classes = [...new Set(allRows.map((r) => r.cls.trim()).filter(Boolean))].sort();
+      sel.innerHTML = `<option value="all">Tất cả lớp (${allRows.length})</option>` +
+        classes.map((c) => `<option value="${escAttr(c)}">Lớp ${esc(c)}</option>`).join('');
+      if (classes.includes(prevVal)) sel.value = prevVal;
+
+      const activeCls = sel.value;
+      const filtered = activeCls === 'all' ? allRows : allRows.filter((r) => r.cls.trim() === activeCls);
+      const ranked = sortRanked(filtered);
+
+      const myRankIdx = ranked.findIndex((r) => r.isMe);
+      if (myRankIdx >= 0) {
+        $('lbMyRankTxt').innerHTML = `🏅 Thứ hạng của bạn: <strong style="color:var(--primary)">#${myRankIdx + 1} / ${ranked.length} thí sinh</strong>${activeCls !== 'all' ? ` (Lớp ${esc(activeCls)})` : ''} • Xếp theo Điểm cao nhất → Thời gian nhanh nhất.`;
+      } else {
+        $('lbMyRankTxt').textContent = `Tổng cộng ${ranked.length} lượt thi đã ghi nhận.`;
+      }
+
+      // Top 3 Podium
+      const top3 = ranked.slice(0, 3);
+      if (top3.length >= 1) {
+        const medals = ['🥇', '🥈', '🥉'];
+        const clsNames = ['pod-1', 'pod-2', 'pod-3'];
+        $('lbPodium').innerHTML = top3.map((r, i) => `
+          <div class="pod-item ${clsNames[i]}" style="animation-delay:${i * 0.08}s">
+            <span class="pod-medal">${medals[i]}</span>
+            <div class="pod-name" title="${escAttr(r.name)}">${esc(r.name)}${r.isMe ? ' (Bạn)' : ''}</div>
+            <div class="pod-cls">Lớp ${esc(r.cls || '—')} • Mã ${esc(r.code || '—')}</div>
+            <div class="pod-score ${r.totalScore >= 5 ? 'score-pass' : 'score-fail'}">${fmt2(r.totalScore)} đ</div>
+            <div class="pod-time">⏱️ ${esc(r.timeUsed || '—')}</div>
+          </div>
+        `).join('');
+      } else {
+        $('lbPodium').innerHTML = '';
+      }
+
+      // Full table
+      if (!ranked.length) {
+        $('lbTableWrap').innerHTML = `<p style="color:var(--text-soft);text-align:center;padding:16px">Chưa có dữ liệu xếp hạng.</p>`;
+      } else {
+        $('lbTableWrap').innerHTML = `
+          <div class="tbl-wrap">
+            <table class="data-tbl">
+              <thead>
+                <tr>
+                  <th>Hạng</th><th>Họ và tên</th><th>Lớp</th><th>Tổng điểm</th>
+                  <th>P.I / P.II / P.III</th><th>Thời gian</th><th>Rời tab</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${ranked.map((r, i) => `
+                  <tr class="${r.isMe ? 'is-me' : ''}">
+                    <td><span class="rank-num ${i < 3 ? 'rank-' + (i + 1) : ''}">${i + 1}</span></td>
+                    <td>${esc(r.name)} ${r.isMe ? '<span class="badge" style="font-size:0.65rem;padding:2px 7px">Bạn</span>' : ''}</td>
+                    <td>${esc(r.cls || '—')}</td>
+                    <td class="${r.totalScore >= 5 ? 'score-pass' : 'score-fail'}" style="font-family:var(--font-mono);font-size:0.96rem">${fmt2(r.totalScore)}</td>
+                    <td style="font-family:var(--font-mono);font-size:0.8rem;color:var(--text-muted)">${fmt2(r.p1)} / ${fmt2(r.p2)} / ${fmt2(r.p3)}</td>
+                    <td style="font-family:var(--font-mono)">${esc(r.timeUsed || '—')}</td>
+                    <td>${r.tabSwitches > 0 ? `<span class="badge danger">${r.tabSwitches}</span>` : '<span style="color:var(--teal);font-weight:700">0</span>'}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>`;
+      }
+
+      $('lbNote').innerHTML = source === 'local'
+        ? 'ℹ️ <b>Mẹo bật BXH chung cả lớp:</b> Thêm hàm <code>doGet(e)</code> vào <code>Code.gs</code> rồi chọn <i>Triển khai → Quản lý các bản triển khai → Sửa → Phiên bản mới</i> (giữ nguyên link cũ).'
+        : '✅ Bảng xếp hạng đang lấy trực tiếp theo thời gian thực từ Google Trang tính của lớp.';
+    }
+
+    $('lbClassFilter').addEventListener('change', () => {
+      renderLeaderboardUI(mergeCurrentResultIntoRows(cachedSheetRows), sheetFetchMode);
+    });
+    $('lbRefreshBtn').addEventListener('click', () => { sfx.tap(); loadLeaderboard(false); });
+    $('jumpLbBtn').addEventListener('click', () => {
+      sfx.tap();
+      $('leaderboardCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    /* ==================== TEACHER MODE (CHẾ ĐỘ GIÁO VIÊN) ==================== */
+    let tcActiveTab = 'scores';
+
+    function openTeacherStudio() {
+      teacherUnlocked = true;
+      $('openEditorBtn').hidden = false;
+      $('tcDurationIn').value = examConfig.durationMinutes || 45;
+      $('tcMaxLeaveIn').value = teacherSettings.maxLeaves || 0;
+      $('tcShowLbChk').checked = !!teacherSettings.showLeaderboard;
+      $('tcShowRevChk').checked = !!teacherSettings.showReview;
+      $('tcJsonArea').value = JSON.stringify(examConfig, null, 2);
+      $('tcJsonErr').hidden = true;
+      renderTeacherAnswerKey();
+
+      switchScreen('teacher', () => {
+        const activeBtn = $('tcTabs').querySelector('.seg-tab.on');
+        moveSlider($('tcTabs'), $('tcSlider'), activeBtn);
+        loadTeacherScores();
+      });
+    }
+
+    $('openTeacherBtn').addEventListener('click', () => {
+      sfx.tap();
+      if (teacherUnlocked || !ADMIN_CODE) {
+        openTeacherStudio();
+        return;
+      }
+      $('teacherPinIn').value = '';
+      $('teacherPinErr').hidden = true;
+      $('teacherLoginModal').hidden = false;
+      setTimeout(() => $('teacherPinIn').focus(), 80);
+    });
+
+    $('cancelTeacherLoginBtn').addEventListener('click', () => { $('teacherLoginModal').hidden = true; });
+    function attemptTeacherLogin() {
+      const pin = $('teacherPinIn').value.trim();
+      if (pin === ADMIN_CODE) {
+        $('teacherLoginModal').hidden = true;
+        sfx.select();
+        openTeacherStudio();
+      } else {
+        sfx.warn();
+        $('teacherPinErr').textContent = '❌ Sai mã giáo viên! Vui lòng kiểm tra lại.';
+        $('teacherPinErr').hidden = false;
+      }
+    }
+    $('confirmTeacherLoginBtn').addEventListener('click', attemptTeacherLogin);
+    $('teacherPinIn').addEventListener('keydown', (e) => { if (e.key === 'Enter') attemptTeacherLogin(); });
+
+    $('tcExitBtn').addEventListener('click', () => {
+      sfx.tap();
+      renderStartInfo();
+      checkResumeBanner();
+      switchScreen('start');
+    });
+
+    $('tcCopyExamLinkBtn').addEventListener('click', () => {
+      const cleanUrl = location.origin + location.pathname;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cleanUrl).then(() => showToast('🔗 Đã copy link phòng thi! Dán gửi vào nhóm lớp Zalo.'));
+      } else {
+        prompt('Copy link phòng thi gửi học sinh:', cleanUrl);
+      }
+    });
+
+    // Teacher Tabs
+    $('tcTabs').querySelectorAll('.seg-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        sfx.tap();
+        $('tcTabs').querySelectorAll('.seg-tab').forEach((b) => b.classList.remove('on'));
+        btn.classList.add('on');
+        moveSlider($('tcTabs'), $('tcSlider'), btn);
+        tcActiveTab = btn.dataset.tc;
+        $('tcPaneScores').hidden = tcActiveTab !== 'scores';
+        $('tcPaneConfig').hidden = tcActiveTab !== 'config';
+        $('tcPaneKey').hidden = tcActiveTab !== 'key';
+        if (tcActiveTab === 'key') renderTeacherAnswerKey();
+      });
+    });
+
+    async function loadTeacherScores() {
+      $('tcSyncStatus').textContent = '⏳ Đang tải bảng điểm từ Google Sheets...';
+      const data = await fetchSheetRecords();
+      $('tcSyncStatus').textContent = data.source === 'sheet'
+        ? `✅ Đã đồng bộ ${data.rows.length} bài nộp trực tuyến từ Google Sheets (${new Date().toLocaleTimeString('vi-VN')})`
+        : `⚠️ Chưa bật hàm doGet trong Code.gs — đang hiển thị ${data.rows.length} bài trên thiết bị này`;
+      renderTeacherAnalytics(data.rows);
+    }
+
+    function renderTeacherAnalytics(rows) {
+      const n = rows.length;
+      const avg = n ? rows.reduce((s, r) => s + r.totalScore, 0) / n : 0;
+      const maxS = n ? Math.max(...rows.map((r) => r.totalScore)) : 0;
+      const passCnt = rows.filter((r) => r.totalScore >= 5).length;
+      const passRate = n ? Math.round((passCnt / n) * 100) : 0;
+      const warnCnt = rows.filter((r) => (r.tabSwitches || 0) > 0).length;
+
+      $('tcKpis').innerHTML = `
+        <div class="tc-kpi"><small>Tổng bài nộp</small><strong>${n}</strong><span>lượt thi ghi nhận</span></div>
+        <div class="tc-kpi"><small>Điểm trung bình</small><strong class="${avg >= 5 ? 'score-pass' : 'score-fail'}">${fmt2(avg)}</strong><span>thang điểm 10</span></div>
+        <div class="tc-kpi"><small>Điểm cao nhất</small><strong style="color:var(--teal)">${fmt2(maxS)}</strong><span>thủ khoa phòng thi</span></div>
+        <div class="tc-kpi"><small>Tỉ lệ đạt (≥ 5đ)</small><strong class="score-pass">${passRate}%</strong><span>${passCnt}/${n} bài đạt</span></div>
+        <div class="tc-kpi"><small>Cảnh báo rời tab</small><strong style="color:${warnCnt ? 'var(--danger)' : 'var(--teal)'}">${warnCnt}</strong><span>bài có chuyển tab</span></div>
+      `;
+
+      // Distribution chart
+      const buckets = [
+        { lbl: '< 5đ (Chưa đạt)', cnt: rows.filter((r) => r.totalScore < 5).length, col: '#DC2626' },
+        { lbl: '5 – 6,49đ (TB)', cnt: rows.filter((r) => r.totalScore >= 5 && r.totalScore < 6.5).length, col: '#F97316' },
+        { lbl: '6,5 – 7,99đ (Khá)', cnt: rows.filter((r) => r.totalScore >= 6.5 && r.totalScore < 8).length, col: '#0284C7' },
+        { lbl: '8 – 8,99đ (Giỏi)', cnt: rows.filter((r) => r.totalScore >= 8 && r.totalScore < 9).length, col: '#0D9488' },
+        { lbl: '≥ 9đ (Xuất sắc)', cnt: rows.filter((r) => r.totalScore >= 9).length, col: '#16A34A' }
+      ];
+      $('tcDist').innerHTML = buckets.map((b) => {
+        const pct = n ? Math.round((b.cnt / n) * 100) : 0;
+        return `
+          <div class="tc-dist-col">
+            <div class="tc-dist-top"><span>${b.lbl}</span><span>${b.cnt} (${pct}%)</span></div>
+            <div class="tc-dist-bar"><div class="tc-dist-fill" style="width:${pct}%;background:${b.col}"></div></div>
+          </div>`;
+      }).join('');
+
+      // Populate class filter
+      const clsSel = $('tcFilterClass');
+      const prevCls = clsSel.value;
+      const classes = [...new Set(rows.map((r) => r.cls.trim()).filter(Boolean))].sort();
+      clsSel.innerHTML = `<option value="all">Tất cả lớp</option>` +
+        classes.map((c) => `<option value="${escAttr(c)}">Lớp ${esc(c)}</option>`).join('');
+      if (classes.includes(prevCls)) clsSel.value = prevCls;
+
+      renderTeacherTable();
+    }
+
+    function getFilteredTeacherRows() {
+      const q = ($('tcSearchName').value || '').trim().toLowerCase();
+      const cls = $('tcFilterClass').value;
+      const scoreF = $('tcFilterScore').value;
+      const sortBy = $('tcSortBy').value;
+
+      let list = cachedSheetRows.map((r, idx) => ({ ...r, _idx: idx }));
+      if (q) list = list.filter((r) => r.name.toLowerCase().includes(q) || String(r.code).toLowerCase().includes(q) || r.cls.toLowerCase().includes(q));
+      if (cls !== 'all') list = list.filter((r) => r.cls.trim() === cls);
+      if (scoreF === 'pass') list = list.filter((r) => r.totalScore >= 5);
+      else if (scoreF === 'fail') list = list.filter((r) => r.totalScore < 5);
+      else if (scoreF === 'warn') list = list.filter((r) => (r.tabSwitches || 0) > 0);
+
+      if (sortBy === 'latest') list.sort((a, b) => b._idx - a._idx);
+      else if (sortBy === 'scoreDesc') list.sort((a, b) => b.totalScore - a.totalScore || parseTimeToSec(a.timeUsed) - parseTimeToSec(b.timeUsed));
+      else if (sortBy === 'scoreAsc') list.sort((a, b) => a.totalScore - b.totalScore);
+      else if (sortBy === 'tabDesc') list.sort((a, b) => (b.tabSwitches || 0) - (a.tabSwitches || 0));
+      return list;
+    }
+
+    function renderTeacherTable() {
+      const rows = getFilteredTeacherRows();
+      if (!rows.length) {
+        $('tcTableWrap').innerHTML = `<p style="color:var(--text-soft);text-align:center;padding:22px">Không có bài nộp nào khớp bộ lọc hiện tại.</p>`;
+        return;
+      }
+      $('tcTableWrap').innerHTML = `
+        <div class="tbl-wrap">
+          <table class="data-tbl">
+            <thead>
+              <tr>
+                <th>#</th><th>Thời gian nộp</th><th>Họ và tên</th><th>Lớp</th><th>Mã đề</th>
+                <th>Tổng điểm</th><th>Phần I</th><th>Phần II</th><th>Phần III</th><th>Thời gian</th><th>Chuyển tab</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map((r, i) => `
+                <tr>
+                  <td style="font-family:var(--font-mono);color:var(--text-soft)">${i + 1}</td>
+                  <td style="font-size:0.8rem;color:var(--text-muted)">${esc(r.timestamp || '—')}</td>
+                  <td style="font-weight:700">${esc(r.name)}</td>
+                  <td>${esc(r.cls || '—')}</td>
+                  <td style="font-family:var(--font-mono)">${esc(r.code || '—')}</td>
+                  <td class="${r.totalScore >= 5 ? 'score-pass' : 'score-fail'}" style="font-family:var(--font-mono);font-size:0.96rem">${fmt2(r.totalScore)}</td>
+                  <td style="font-family:var(--font-mono)">${fmt2(r.p1)}</td>
+                  <td style="font-family:var(--font-mono)">${fmt2(r.p2)}</td>
+                  <td style="font-family:var(--font-mono)">${fmt2(r.p3)}</td>
+                  <td style="font-family:var(--font-mono)">${esc(r.timeUsed || '—')}</td>
+                  <td>${r.tabSwitches > 0 ? `<span class="badge danger">⚠️ ${r.tabSwitches}</span>` : '<span style="color:var(--teal);font-weight:700">0</span>'}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>`;
+    }
+
+    ['tcSearchName', 'tcFilterClass', 'tcFilterScore', 'tcSortBy'].forEach((id) => {
+      $(id).addEventListener(id === 'tcSearchName' ? 'input' : 'change', renderTeacherTable);
+    });
+    $('tcRefreshBtn').addEventListener('click', () => { sfx.tap(); loadTeacherScores(); });
+
+    $('tcExportCsvBtn').addEventListener('click', () => {
+      const rows = getFilteredTeacherRows();
+      if (!rows.length) { showToast('Không có dữ liệu để xuất!'); return; }
+      const qCsv = (v) => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+      const header = ['STT', 'Thời gian nộp', 'Họ và tên', 'Lớp', 'Mã đề', 'Tổng điểm', 'Phần I', 'Phần II', 'Phần III', 'Thời gian làm', 'Chuyển tab'];
+      const lines = [header.map(qCsv).join(',')].concat(
+        rows.map((r, i) => [i + 1, r.timestamp, r.name, r.cls, r.code, r.totalScore, r.p1, r.p2, r.p3, r.timeUsed, r.tabSwitches].map(qCsv).join(','))
+      );
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `bang-diem-thi-online-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      showToast('📥 Đã xuất file CSV mở được bằng Excel!');
+    });
+
+    // Teacher Config & JSON Editor inside Studio
+    $('tcSaveCfgBtn').addEventListener('click', () => {
+      const dur = Math.max(1, Math.min(180, parseInt($('tcDurationIn').value, 10) || 45));
+      const maxL = Math.max(0, Math.min(20, parseInt($('tcMaxLeaveIn').value, 10) || 0));
+      examConfig.durationMinutes = dur;
+      teacherSettings.maxLeaves = maxL;
+      teacherSettings.showLeaderboard = $('tcShowLbChk').checked;
+      teacherSettings.showReview = $('tcShowRevChk').checked;
+      saveTeacherSettings();
+      $('tcJsonArea').value = JSON.stringify(examConfig, null, 2);
+      renderStartInfo();
+      sfx.select();
+      showToast('✅ Đã lưu cấu hình phòng thi!');
+    });
+
+    $('tcLoadMathBtn').addEventListener('click', () => {
+      activePresetKey = 'math10'; markPresetCard('math10');
+      examConfig = JSON.parse(JSON.stringify(PRESETS.math10));
+      $('tcJsonArea').value = JSON.stringify(examConfig, null, 2);
+      $('tcDurationIn').value = examConfig.durationMinutes;
+      renderStartInfo(); renderTeacherAnswerKey();
+      showToast('📐 Đã nạp bộ đề Toán 10.');
+    });
+    $('tcLoadPhysBtn').addEventListener('click', () => {
+      activePresetKey = 'phys10'; markPresetCard('phys10');
+      examConfig = JSON.parse(JSON.stringify(PRESETS.phys10));
+      $('tcJsonArea').value = JSON.stringify(examConfig, null, 2);
+      $('tcDurationIn').value = examConfig.durationMinutes;
+      renderStartInfo(); renderTeacherAnswerKey();
+      showToast('⚡ Đã nạp bộ đề Vật Lí 10.');
+    });
+    $('tcApplyJsonBtn').addEventListener('click', () => {
+      try {
+        const parsed = JSON.parse($('tcJsonArea').value);
+        const problem = validateExam(parsed);
+        if (problem) throw new Error(problem);
+        activePresetKey = 'custom'; markPresetCard('custom');
+        examConfig = parsed;
+        $('tcDurationIn').value = examConfig.durationMinutes;
+        $('tcJsonErr').hidden = true;
+        renderStartInfo(); renderTeacherAnswerKey();
+        sfx.select();
+        showToast('✅ Đã áp dụng bộ đề mới!');
+      } catch (err) {
+        $('tcJsonErr').textContent = 'Lỗi: ' + err.message;
+        $('tcJsonErr').hidden = false;
+      }
+    });
+
+    function renderTeacherAnswerKey() {
+      $('tcKeyTitle').textContent = `🔑 Đáp án chuẩn: ${examConfig.title}`;
+      const p1Html = examConfig.part1.map((q, i) => `
+        <div class="key-pill"><span>Câu ${i + 1}</span><span style="color:var(--primary)">${'ABCD'[q.ans]} (${esc(q.options[q.ans])})</span></div>
+      `).join('');
+      const p2Html = examConfig.part2.map((q, i) => `
+        <div class="key-pill" style="grid-column:span 2">
+          <span>Câu ${i + 1}</span>
+          <span>${q.items.map((it, si) => `<b>${'abcd'[si]}:</b> <span class="${it.ans ? 'score-pass' : 'score-fail'}">${it.ans ? 'Đ' : 'S'}</span>`).join(' • ')}</span>
+        </div>
+      `).join('');
+      const p3Html = examConfig.part3.map((q, i) => `
+        <div class="key-pill"><span>Câu ${i + 1}</span><span style="color:var(--teal)">${String(q.ans).replace('.', ',')} ${esc(q.unit || '')}</span></div>
+      `).join('');
+      $('tcKeyBody').innerHTML = `
+        <h4 style="margin:12px 0 6px;color:var(--primary)">Phần I • Trắc nghiệm (${examConfig.part1.length} câu)</h4>
+        <div class="key-grid">${p1Html}</div>
+        <h4 style="margin:18px 0 6px;color:var(--teal)">Phần II • Đúng / Sai (${examConfig.part2.length} câu)</h4>
+        <div class="key-grid">${p2Html}</div>
+        <h4 style="margin:18px 0 6px;color:var(--accent)">Phần III • Trả lời ngắn (${examConfig.part3.length} câu)</h4>
+        <div class="key-grid">${p3Html}</div>
+      `;
+    }
+    $('tcPrintKeyBtn').addEventListener('click', () => window.print());
+
+    // Keep tcSlider aligned on resize
+    window.addEventListener('resize', () => {
+      if (currentScreenKey === 'teacher') {
+        moveSlider($('tcTabs'), $('tcSlider'), $('tcTabs').querySelector('.seg-tab.on'));
+      }
+    });
+
+    if (teacherUnlocked) $('openEditorBtn').hidden = false;
     renderStartInfo();
     checkResumeBanner();
     updateSoundUI();
