@@ -300,13 +300,30 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .start-top {
-      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
-      margin-bottom: 16px;
+    .lobby-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 16px; margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
     }
+    .lobby-tools {
+      display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0;
+    }
+    .icon-group {
+      display: inline-flex; align-items: center; gap: 3px;
+      height: 40px; padding: 3px; border-radius: 13px;
+      background: var(--surface-soft); border: 1px solid var(--border-strong);
+    }
+    .icon-group .icon-btn {
+      width: 32px; height: 32px; border: none; background: transparent;
+      border-radius: 9px; font-size: 1rem; line-height: 1;
+    }
+    .icon-group .icon-btn:hover {
+      background: var(--primary-soft); transform: none;
+    }
+    .start-hero { margin-bottom: 4px; }
     .start-title {
-      font-size: clamp(1.5rem, 3.4vw, 2.1rem); font-weight: 800; line-height: 1.22;
-      margin-top: 10px; letter-spacing: -0.02em;
+      font-size: clamp(1.48rem, 3.3vw, 2.08rem); font-weight: 800; line-height: 1.24;
+      margin-top: 0; letter-spacing: -0.02em;
     }
     .grad-text {
       background: linear-gradient(135deg, #0284C7 0%, #0D9488 55%, #F97316 100%);
@@ -354,7 +371,16 @@
       animation: staggerUp 0.45s var(--ease-out-expo);
     }
 
-    .form-grid { display: grid; grid-template-columns: 1.25fr 0.65fr auto; gap: 10px; align-items: end; margin-bottom: 10px; }
+    .form-grid { display: grid; grid-template-columns: 1.25fr 1.15fr 0.7fr auto; gap: 10px; align-items: end; margin-bottom: 10px; }
+    .form-grid .field { height: 48px; padding: 0 14px; }
+    .form-grid .btn { height: 48px; padding: 0 16px; white-space: nowrap; }
+    .room-banner {
+      padding: 11px 15px; border-radius: 13px; margin: 12px 0 4px;
+      background: linear-gradient(135deg, var(--teal-soft), var(--primary-soft));
+      border: 1.5px solid rgba(13, 148, 136, 0.34);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      font-size: 0.85rem; font-weight: 600;
+    }
     .form-group label { display: block; font-weight: 700; font-size: 0.85rem; margin-bottom: 5px; }
     .form-err { color: var(--danger); font-size: 0.84rem; font-weight: 700; margin: 6px 0 8px; animation: shake 0.38s ease; }
     @keyframes shake {
@@ -400,18 +426,20 @@
       box-shadow: var(--shadow-sm);
     }
     .topbar-inner {
-      min-height: 70px; padding: 10px 0;
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 10px;
+      min-height: 68px; padding: 10px 0;
+      display: grid; grid-template-columns: 1fr auto 1fr;
+      align-items: center; gap: 12px;
     }
-    .cand-meta { display: flex; flex-direction: column; line-height: 1.24; }
+    .cand-meta { display: flex; flex-direction: column; line-height: 1.24; min-width: 0; justify-self: start; }
+    .cand-name, .cand-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
     .cand-name { font-weight: 800; font-size: 0.95rem; }
     .cand-sub { font-size: 0.76rem; color: var(--text-soft); font-family: var(--font-mono); }
 
     /* Circular SVG Timer Pill */
     .timer-pill {
-      display: inline-flex; align-items: center; gap: 10px;
-      padding: 6px 16px 6px 8px; border-radius: 999px;
+      justify-self: center; height: 40px;
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 0 16px 0 7px; border-radius: 999px;
       font-family: var(--font-mono); font-size: 1.06rem; font-weight: 800;
       background: var(--primary-soft); color: var(--primary);
       border: 1.5px solid rgba(2, 132, 199, 0.30);
@@ -430,7 +458,11 @@
       50% { transform: scale(1.04); box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
     }
 
-    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .topbar-right {
+      justify-self: end;
+      display: inline-flex; align-items: center; gap: 8px; flex-wrap: nowrap;
+    }
+    .topbar-right .btn-sm { height: 40px; padding: 0 15px; white-space: nowrap; }
 
     .exam-layout {
       display: grid; grid-template-columns: 1fr 310px; gap: 22px;
@@ -443,35 +475,43 @@
       flex-wrap: wrap; gap: 10px; margin-bottom: 18px;
     }
     .seg-tabs {
-      position: relative; display: inline-flex; flex-wrap: wrap; gap: 4px;
-      padding: 5px; border-radius: 15px;
+      position: relative; display: inline-flex; align-items: center;
+      flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none;
+      gap: 4px; height: 44px; padding: 4px; border-radius: 14px;
       background: var(--surface); border: 1px solid var(--border);
       box-shadow: var(--shadow-sm);
     }
+    .seg-tabs::-webkit-scrollbar { display: none; }
     .seg-slider {
-      position: absolute; top: 5px; left: 5px; height: calc(100% - 10px);
-      border-radius: 11px; z-index: 0;
+      position: absolute; top: 0; left: 0;
+      border-radius: 10px; z-index: 0;
       background: linear-gradient(135deg, #0284C7, #0D9488);
       box-shadow: 0 6px 16px -4px rgba(2, 132, 199, 0.48);
-      transition: transform 0.36s var(--ease-out-expo), width 0.36s var(--ease-out-expo), height 0.36s var(--ease-out-expo), top 0.36s var(--ease-out-expo);
+      transition: transform 0.34s var(--ease-out-expo), width 0.34s var(--ease-out-expo), height 0.34s var(--ease-out-expo);
       pointer-events: none;
     }
     .seg-tab {
-      position: relative; z-index: 1;
-      padding: 8px 14px; border-radius: 11px;
-      font-weight: 700; font-size: 0.85rem; color: var(--text-muted);
+      position: relative; z-index: 1; flex-shrink: 0;
+      height: 34px; padding: 0 14px; border-radius: 10px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      white-space: nowrap; line-height: 1;
+      font-weight: 700; font-size: 0.84rem; color: var(--text-muted);
       transition: color 0.25s ease;
     }
     .seg-tab:hover { color: var(--primary); }
     .seg-tab.on { color: #fff; }
 
     .mode-switch {
-      display: inline-flex; gap: 4px; padding: 4px; border-radius: 13px;
+      display: inline-flex; align-items: center; gap: 4px;
+      height: 44px; padding: 4px; border-radius: 14px;
       background: var(--surface); border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-sm); flex-shrink: 0;
     }
     .mode-btn {
-      padding: 7px 12px; border-radius: 9px; font-size: 0.82rem; font-weight: 700;
+      height: 34px; padding: 0 13px; border-radius: 10px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      white-space: nowrap; line-height: 1;
+      font-size: 0.82rem; font-weight: 700;
       color: var(--text-muted); transition: 0.22s var(--ease-out-expo);
     }
     .mode-btn.on {
@@ -906,9 +946,40 @@
     .tc-dist-fill { height: 100%; width: 0%; border-radius: 999px; transition: width 0.8s var(--ease-out-expo); }
 
     .tc-filters {
-      display: grid; grid-template-columns: 1.3fr 0.8fr 0.9fr 0.9fr; gap: 10px;
+      display: grid; grid-template-columns: 1.2fr 0.85fr 0.75fr 0.85fr 0.85fr; gap: 10px;
       margin: 16px 0;
     }
+    .cls-add-row {
+      display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 10px;
+    }
+    .cls-add-row .field { max-width: 240px; height: 42px; padding: 0 13px; }
+    .cls-add-row .btn { height: 42px; }
+    .cls-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px; margin-top: 16px;
+    }
+    .cls-card {
+      padding: 18px; border-radius: 18px;
+      background: var(--surface); border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; gap: 12px;
+      transition: transform 0.22s var(--ease-spring), border-color 0.2s, box-shadow 0.2s;
+    }
+    .cls-card:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: var(--shadow-md); }
+    .cls-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .cls-card-title { font-size: 1.12rem; font-weight: 800; color: var(--primary); }
+    .cls-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    }
+    .cls-stat {
+      padding: 8px 10px; border-radius: 11px; text-align: center;
+      background: var(--surface-soft); border: 1px solid var(--border);
+    }
+    .cls-stat small { display: block; font-size: 0.7rem; color: var(--text-soft); font-weight: 700; }
+    .cls-stat strong { font-family: var(--font-mono); font-size: 0.96rem; }
+    .cls-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cls-actions .btn-sm { flex: 1; padding: 7px 10px; font-size: 0.79rem; }
+    .cls-del-btn { flex: 0 0 auto !important; padding: 7px 10px !important; color: var(--danger); }
     .tc-pane[hidden] { display: none !important; }
     .tc-cfg-grid {
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
@@ -929,18 +1000,44 @@
     }
 
     .teacher-pill-btn {
-      padding: 0 13px; width: auto; gap: 6px;
-      display: inline-flex; align-items: center; font-size: 0.82rem; font-weight: 800;
-      color: var(--primary); border-color: rgba(2, 132, 199, 0.38);
+      height: 40px; padding: 0 14px; width: auto; gap: 6px; border-radius: 13px;
+      display: inline-flex; align-items: center; justify-content: center;
+      white-space: nowrap; flex-shrink: 0; line-height: 1;
+      font-size: 0.83rem; font-weight: 800;
+      color: var(--primary); border: 1.5px solid rgba(2, 132, 199, 0.38);
       background: var(--primary-soft);
+      transition: transform 0.2s var(--ease-spring), background 0.2s, border-color 0.2s;
     }
+    .teacher-pill-btn:hover {
+      background: var(--primary); color: #fff; border-color: var(--primary); transform: translateY(-2px);
+    }
+    .tc-actions { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tc-actions .btn-sm { height: 40px; padding: 0 14px; }
+    .pin-wrap { position: relative; display: flex; align-items: center; }
+    .pin-wrap .field { padding-right: 46px; }
+    .pin-eye {
+      position: absolute; right: 6px; width: 34px; height: 34px;
+      border-radius: 9px; display: grid; place-items: center;
+      font-size: 1rem; color: var(--text-soft);
+    }
+    .pin-eye:hover { background: var(--primary-soft); color: var(--primary); }
 
     @media (max-width: 960px) {
+      .form-grid { grid-template-columns: 1fr 1fr; }
       .tc-kpi-grid { grid-template-columns: repeat(2, 1fr); }
       .tc-dist { grid-template-columns: repeat(2, 1fr); }
       .tc-filters { grid-template-columns: 1fr 1fr; }
     }
+    @media (max-width: 760px) {
+      .topbar-inner { grid-template-columns: 1fr auto; row-gap: 8px; }
+      .timer-pill { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; justify-content: center; }
+    }
     @media (max-width: 680px) {
+      .lobby-bar { flex-direction: column; align-items: stretch; gap: 10px; }
+      .lobby-bar .badge { align-self: flex-start; }
+      .lobby-tools { width: 100%; justify-content: space-between; }
+      .toolbar-row { flex-direction: column; align-items: stretch; }
+      .mode-switch { justify-content: center; }
       .lb-podium { grid-template-columns: 1fr; }
       .pod-1, .pod-2, .pod-3 { order: initial; }
       .tc-kpi-grid, .tc-filters, .tc-cfg-grid { grid-template-columns: 1fr; }
@@ -972,20 +1069,22 @@
     <!-- ==================== SCREEN 1: START LOBBY ==================== -->
     <section class="screen start-wrap" id="screenStart">
       <div class="card start-card">
-        <div class="start-top">
-          <div>
-            <span class="badge" id="startBadge">TOÁN 10 • CHUẨN 2025–2026</span>
-            <h1 class="start-title"><span class="grad-text" id="startTitle">Đề Thi Thử Toán 10 — Chuẩn 3 Phần</span></h1>
-            <p class="start-sub" id="startSub">Chủ đề: Hệ thức lượng trong tam giác • Hàm số bậc hai • Bất phương trình • Vectơ Oxy</p>
-          </div>
-          <div style="display:flex;gap:7px;flex-shrink:0;flex-wrap:wrap">
-            <button type="button" class="icon-btn" id="fxToggleBtn" title="Chuyển mức hiệu ứng (Cinematic / Nhẹ)">✨</button>
-            <button type="button" class="icon-btn" id="soundBtn1" title="Bật/Tắt âm thanh hiệu ứng">🔊</button>
-            <button type="button" class="icon-btn" id="openHistoryBtn" title="Lịch sử làm bài">📊</button>
-            <button type="button" class="icon-btn teacher-pill-btn" id="openTeacherBtn" title="Mở Chế độ Giáo viên (Bảng điểm, Thống kê, Sửa đề)">👨‍🏫 Giáo viên</button>
+        <div class="lobby-bar">
+          <span class="badge" id="startBadge">TOÁN 10 • CHUẨN 2025–2026</span>
+          <div class="lobby-tools">
+            <div class="icon-group" role="toolbar" aria-label="Tiện ích giao diện">
+              <button type="button" class="icon-btn" id="fxToggleBtn" title="Chuyển mức hiệu ứng (Cinematic / Nhẹ)">✨</button>
+              <button type="button" class="icon-btn" id="soundBtn1" title="Bật/Tắt âm thanh hiệu ứng">🔊</button>
+              <button type="button" class="icon-btn" id="openHistoryBtn" title="Lịch sử làm bài">📊</button>
+              <button type="button" class="icon-btn" id="themeBtn1" title="Chuyển Sáng/Tối">🌙</button>
+            </div>
+            <button type="button" class="teacher-pill-btn" id="openTeacherBtn" title="Mở Chế độ Giáo viên (yêu cầu mã bảo mật)">👨‍🏫 Giáo viên</button>
             <button type="button" class="icon-btn" id="openEditorBtn" title="Tùy chỉnh / Nạp đề JSON (chế độ giáo viên)" hidden>⚙️</button>
-            <button type="button" class="icon-btn" id="themeBtn1" title="Chuyển Sáng/Tối">🌙</button>
           </div>
+        </div>
+        <div class="start-hero">
+          <h1 class="start-title"><span class="grad-text" id="startTitle">Đề Thi Thử Toán 10 — Chuẩn 3 Phần</span></h1>
+          <p class="start-sub" id="startSub">Chủ đề: Hệ thức lượng trong tam giác • Hàm số bậc hai • Bất phương trình • Vectơ Oxy</p>
         </div>
 
         <!-- Resume Banner if saved attempt exists -->
@@ -1025,16 +1124,27 @@
           <div class="info-box"><small>Thang điểm tối đa</small><strong>10,00 điểm</strong></div>
         </div>
 
+        <div class="room-banner" id="roomBanner" hidden>
+          <span id="roomBannerTxt"></span>
+          <button type="button" class="btn btn-secondary btn-sm" id="clearRoomBtn" style="padding:4px 10px;font-size:0.76rem">Đổi phòng</button>
+        </div>
+
         <div class="form-grid">
           <div class="form-group">
             <label for="inName">Họ và tên thí sinh <span style="color:var(--danger)">*</span></label>
             <input type="text" class="field" id="inName" placeholder="VD: Nguyễn Văn An" autocomplete="name" />
           </div>
           <div class="form-group">
-            <label for="inClass">Lớp <span style="color:var(--danger)">*</span></label>
-            <input type="text" class="field" id="inClass" placeholder="VD: 10A7" />
+            <label for="inSchool">Trường <span style="color:var(--danger)">*</span></label>
+            <input type="text" class="field" id="inSchool" list="schoolSuggestions" placeholder="VD: THPT Phan Chu Trinh" />
+            <datalist id="schoolSuggestions"></datalist>
           </div>
-          <button type="button" class="btn btn-secondary" id="quickDemoBtn" style="height:48px" title="Tự điền thông tin mẫu để trải nghiệm ngay">
+          <div class="form-group">
+            <label for="inClass">Lớp <span style="color:var(--danger)">*</span></label>
+            <input type="text" class="field" id="inClass" list="classSuggestions" placeholder="VD: 10A7" />
+            <datalist id="classSuggestions"></datalist>
+          </div>
+          <button type="button" class="btn btn-secondary" id="quickDemoBtn" title="Tự điền thông tin mẫu để trải nghiệm ngay">
             🎲 Thử nhanh
           </button>
         </div>
@@ -1230,8 +1340,11 @@
             <p id="lbMyRankTxt" style="font-size:0.86rem;color:var(--text-muted);margin-top:3px">Đang tải bảng xếp hạng...</p>
           </div>
           <div class="lb-controls">
+            <select id="lbSchoolFilter" class="field" style="width:auto;padding:7px 12px;font-size:0.84rem" aria-label="Lọc bảng xếp hạng theo trường">
+              <option value="all">Tất cả trường</option>
+            </select>
             <select id="lbClassFilter" class="field" style="width:auto;padding:7px 12px;font-size:0.84rem" aria-label="Lọc bảng xếp hạng theo lớp">
-              <option value="all">Tất cả các lớp</option>
+              <option value="all">Tất cả lớp</option>
             </select>
             <button type="button" class="btn btn-secondary btn-sm" id="lbRefreshBtn">🔄 Làm mới</button>
           </div>
@@ -1259,27 +1372,52 @@
     <section class="screen container tc-wrap" id="screenTeacher" hidden>
       <div class="tc-topbar">
         <div>
-          <span class="badge accent">👨‍🏫 CHẾ ĐỘ GIÁO VIÊN • TEACHER STUDIO</span>
-          <h2 style="font-size:1.55rem;font-weight:800;margin-top:6px">Quản Lý Phòng Thi &amp; Bảng Điểm Cả Lớp</h2>
+          <span class="badge accent" id="tcRoleBadge">👨‍🏫 CHẾ ĐỘ GIÁO VIÊN</span>
+          <h2 id="tcWelcomeTitle" style="font-size:1.5rem;font-weight:800;margin-top:6px">Quản Lý Lớp &amp; Bảng Điểm</h2>
+          <p id="tcWelcomeSub" style="font-size:0.86rem;color:var(--text-muted);margin-top:2px"></p>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-          <button type="button" class="btn btn-secondary btn-sm" id="tcCopyExamLinkBtn">🔗 Copy link gửi học sinh</button>
+        <div class="tc-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="tcCopyExamLinkBtn">🔗 Copy link trường tôi</button>
           <button type="button" class="icon-btn" id="themeBtn4" title="Chuyển Sáng/Tối">🌙</button>
-          <button type="button" class="btn btn-primary btn-sm" id="tcExitBtn">← Về sảnh phòng thi</button>
+          <button type="button" class="btn btn-primary btn-sm" id="tcExitBtn">🔒 Khóa &amp; Về sảnh</button>
         </div>
       </div>
 
       <div style="margin-bottom:18px">
         <div class="seg-tabs" id="tcTabs" role="tablist">
           <div class="seg-slider" id="tcSlider"></div>
-          <button type="button" class="seg-tab on" data-tc="scores">📊 Bảng điểm &amp; Thống kê</button>
+          <button type="button" class="seg-tab on" data-tc="classes">🏫 Lớp của tôi</button>
+          <button type="button" class="seg-tab" data-tc="scores">📊 Bảng điểm &amp; Thống kê</button>
           <button type="button" class="seg-tab" data-tc="config">⚙️ Đề thi &amp; Cài đặt</button>
           <button type="button" class="seg-tab" data-tc="key">🔑 Đáp án chuẩn</button>
         </div>
       </div>
 
+      <!-- TAB 0: MY CLASSES MANAGEMENT -->
+      <div class="tc-pane" id="tcPaneClasses">
+        <div class="card" style="padding:20px;margin-bottom:18px">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+            <div>
+              <h3 style="font-size:1.06rem;font-weight:800">🏫 Danh sách lớp tôi phụ trách</h3>
+              <p id="tcClassScopeHint" style="font-size:0.83rem;color:var(--text-soft);margin-top:2px"></p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="tcRefreshFromClsBtn">🔄 Đồng bộ dữ liệu mới</button>
+          </div>
+          <div class="cls-add-row" id="tcAddClassRow">
+            <input type="text" class="field" id="tcNewClassIn" placeholder="Nhập tên lớp mới (VD: 10A8)..." />
+            <button type="button" class="btn btn-primary btn-sm" id="tcAddClassBtn">➕ Thêm lớp quản lý</button>
+          </div>
+          <div class="cls-grid" id="tcClassGrid"></div>
+        </div>
+
+        <div class="card" id="tcAdminDirectoryCard" style="padding:20px" hidden>
+          <h3 style="font-size:1.04rem;font-weight:800;margin-bottom:10px">👥 Danh sách tài khoản giáo viên trong hệ thống</h3>
+          <div id="tcAdminDirectoryWrap"></div>
+        </div>
+      </div>
+
       <!-- TAB 1: SCORES & ANALYTICS -->
-      <div class="tc-pane" id="tcPaneScores">
+      <div class="tc-pane" id="tcPaneScores" hidden>
         <div class="tc-kpi-grid" id="tcKpis"></div>
 
         <div class="card" style="margin-bottom:18px;padding:20px">
@@ -1300,6 +1438,7 @@
           <h3 style="font-size:1.02rem;font-weight:800">📋 Danh sách bài nộp chi tiết</h3>
           <div class="tc-filters">
             <input type="text" class="field" id="tcSearchName" placeholder="🔍 Tìm tên học sinh hoặc mã đề..." />
+            <select class="field" id="tcFilterSchool"><option value="all">Tất cả trường</option></select>
             <select class="field" id="tcFilterClass"><option value="all">Tất cả lớp</option></select>
             <select class="field" id="tcFilterScore">
               <option value="all">Mọi mức điểm</option>
@@ -1382,9 +1521,12 @@
     <div class="modal-box" style="max-width:440px">
       <h3>👨‍🏫 Đăng nhập Chế độ Giáo viên</h3>
       <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:14px">
-        Nhập mã giáo viên để xem bảng điểm cả lớp, thống kê phổ điểm, đáp án chuẩn và chỉnh sửa đề thi.
+        Mỗi giáo viên có một <b>mã đăng nhập riêng</b> gắn với Trường và các Lớp mình phụ trách. Nhập mã của bạn để vào khu vực quản lý riêng.
       </p>
-      <input type="password" class="field" id="teacherPinIn" placeholder="Nhập mã giáo viên (mặc định: giaovien)" autocomplete="off" />
+      <div class="pin-wrap">
+        <input type="password" class="field" id="teacherPinIn" placeholder="Nhập mã bảo mật giáo viên..." autocomplete="new-password" spellcheck="false" />
+        <button type="button" class="pin-eye" id="togglePinEye" title="Hiện/Ẩn mã">👁️</button>
+      </div>
       <div class="form-err" id="teacherPinErr" hidden></div>
       <div class="modal-actions">
         <button type="button" class="btn btn-secondary" id="cancelTeacherLoginBtn">Đóng</button>
@@ -1447,11 +1589,53 @@
     const SAVE_KEY = "exampulse_autosave_v2";
     const HIST_KEY = "exampulse_history_v2";
 
-    // Chế độ giáo viên: mở trang với đuôi ?admin=MÃ (ví dụ thi-online-v3.html?admin=giaovien)
-    // thì mới hiện nút ⚙️ sửa/nạp đề. HÃY ĐỔI MÃ NÀY. Để "" để tắt hẳn chế độ giáo viên.
-    const ADMIN_CODE = "giaovien";
-    // Tự nộp bài khi rời màn hình thi đủ N lần. 0 = chỉ cảnh báo & ghi nhận, không tự nộp.
+    /* =========================================================================
+       DANH SÁCH GIÁO VIÊN (MỖI GIÁO VIÊN CÓ MÃ RIÊNG, TRƯỜNG & LỚP PHỤ TRÁCH)
+       Bạn sửa/thêm giáo viên trực tiếp tại mảng TEACHERS dưới đây:
+       - role: "teacher" => chỉ xem và quản lý đúng Trường & các Lớp của mình
+       - role: "admin"   => quản trị tổng, xem tất cả Trường & mọi Lớp (classes: ["*"])
+       ========================================================================= */
+    const TEACHERS = [
+      {
+        id: "GV01",
+        code: "gvtoan10",
+        name: "Thầy Nguyễn Minh Tuấn",
+        subject: "Toán 10",
+        school: "THPT Phan Chu Trinh",
+        classes: ["10A1", "10A7"],
+        role: "teacher"
+      },
+      {
+        id: "GV02",
+        code: "gvly10",
+        name: "Cô Trần Thu Hà",
+        subject: "Vật Lí 10",
+        school: "THPT Phan Chu Trinh",
+        classes: ["10A3", "10A9"],
+        role: "teacher"
+      },
+      {
+        id: "GV03",
+        code: "gvtruong2",
+        name: "Thầy Lê Quốc Bảo",
+        subject: "Toán 10",
+        school: "THPT Trần Hưng Đạo",
+        classes: ["10C1", "10C2"],
+        role: "teacher"
+      },
+      {
+        id: "ADMIN",
+        code: "admin2026",
+        name: "Quản trị viên hệ thống",
+        subject: "Tất cả môn",
+        school: "Tất cả trường",
+        classes: ["*"],
+        role: "admin"
+      }
+    ];
+
     const CFG_KEY = "exampulse_teacher_cfg_v1";
+    const TC_CLS_KEY = "exampulse_teacher_classes_v1";
     let teacherSettings = (() => {
       try {
         const s = JSON.parse(localStorage.getItem(CFG_KEY) || "null");
@@ -1461,10 +1645,51 @@
     function saveTeacherSettings() {
       try { localStorage.setItem(CFG_KEY, JSON.stringify(teacherSettings)); } catch (e) {}
     }
-    let teacherUnlocked = (() => {
-      try { return !!ADMIN_CODE && new URLSearchParams(location.search).get('admin') === ADMIN_CODE; }
-      catch (e) { return false; }
+
+    function loadCustomTeacherClasses() {
+      try { return JSON.parse(localStorage.getItem(TC_CLS_KEY) || "{}"); } catch (e) { return {}; }
+    }
+    function saveCustomTeacherClasses(map) {
+      try { localStorage.setItem(TC_CLS_KEY, JSON.stringify(map)); } catch (e) {}
+    }
+    function getTeacherClasses(t) {
+      if (!t) return [];
+      if (t.role === 'admin' || (t.classes || []).includes('*')) return ['*'];
+      const custom = loadCustomTeacherClasses();
+      if (Array.isArray(custom[t.id])) return custom[t.id];
+      return [...(t.classes || [])];
+    }
+    function setTeacherClasses(t, arr) {
+      if (!t || t.role === 'admin') return;
+      const clean = [...new Set(arr.map((x) => String(x || '').trim()).filter(Boolean))];
+      const custom = loadCustomTeacherClasses();
+      custom[t.id] = clean;
+      saveCustomTeacherClasses(custom);
+    }
+
+    const normTxt = (s) => String(s == null ? '' : s).normalize('NFC').trim().toLowerCase().replace(/\s+/g, ' ');
+
+    function findTeacherByCode(code) {
+      const clean = String(code || '').trim();
+      if (!clean) return null;
+      return TEACHERS.find((t) => typeof t.code === 'string' && t.code.length > 0 && t.code === clean) || null;
+    }
+
+    let currentTeacher = (() => {
+      try {
+        const qCode = new URLSearchParams(location.search).get('admin');
+        return qCode ? findTeacherByCode(qCode) : null;
+      } catch (e) { return null; }
     })();
+    const TC_AUTH_KEY = "exampulse_teacher_auth_v1";
+    if (!currentTeacher) {
+      try {
+        const savedId = sessionStorage.getItem(TC_AUTH_KEY);
+        if (savedId) currentTeacher = TEACHERS.find((t) => t.id === savedId) || null;
+      } catch (e) {}
+    }
+    let teacherUnlocked = !!currentTeacher;
+    let activeInviteTeacherId = "";
 
     const PRESETS = {
       math10: {
@@ -1854,11 +2079,12 @@
     /* ==================== SLIDING PILL INDICATOR ==================== */
     function moveSlider(containerEl, sliderEl, activeBtn) {
       if (!containerEl || !sliderEl || !activeBtn) return;
-      const cRect = containerEl.getBoundingClientRect();
-      const bRect = activeBtn.getBoundingClientRect();
-      sliderEl.style.width = bRect.width + 'px';
-      sliderEl.style.height = bRect.height + 'px';
-      sliderEl.style.transform = `translate3d(${bRect.left - cRect.left - 5}px, ${bRect.top - cRect.top - 5}px, 0)`;
+      const w = activeBtn.offsetWidth;
+      const h = activeBtn.offsetHeight;
+      if (!w || !h) return;
+      sliderEl.style.width = w + 'px';
+      sliderEl.style.height = h + 'px';
+      sliderEl.style.transform = `translate3d(${activeBtn.offsetLeft}px, ${activeBtn.offsetTop}px, 0)`;
     }
 
     /* ==================== SMOOTH SCREEN SWITCHER ==================== */
@@ -1926,8 +2152,6 @@
         }
       }
       if (/^[+-]?\d*\.?\d+$/.test(s)) return Number(s);
-      // Cho phép ghi kèm đơn vị chữ Latin: "108,2 m", "5 nghiệm", "1/2 m/s"...
-      // (không nhận π, √, 5e3... để tránh chấm nhầm)
       const m = s0.match(/^([+-]?\d+(?:\.\d+)?|[+-]?\.\d+)(?:\s*\/\s*([+-]?\d+(?:\.\d+)?))?\s*([\p{Script=Latin}°%][\p{Script=Latin}°%²³\/\s.·]*)?$/u);
       if (!m) return NaN;
       const a = Number(m[1]);
@@ -1947,10 +2171,9 @@
       } catch (e) {}
     }
 
-    // Thời gian còn lại tính theo ĐỒNG HỒ THỰC (endAt), không phụ thuộc việc tab có đang mở hay không.
     function remainingFromSave(raw) {
       if (raw && raw.endAt) return Math.max(0, Math.ceil((raw.endAt - Date.now()) / 1000));
-      return raw ? raw.leftSeconds : 0; // bản lưu cũ (v2) chưa có endAt
+      return raw ? raw.leftSeconds : 0;
     }
 
     function clearAutoSession() {
@@ -1982,7 +2205,7 @@
         viewMode = raw.viewMode === 'focus' ? 'focus' : 'scroll';
         if (session.leftSeconds <= 0) {
           showToast('⏰ Đã hết giờ trong lúc bạn rời trang — bài được nộp tự động.');
-          gradeAndShowResult('time');
+          if (APPS_SCRIPT_URL) submitToBackendAndGrade('time'); else gradeAndShowResult('time');
           return;
         }
         enterExamRoom();
@@ -2043,12 +2266,62 @@
       });
     });
 
+    function populateSchoolClassDatalists() {
+      const schools = [...new Set(TEACHERS.filter((t) => t.role !== 'admin' && t.school).map((t) => t.school))];
+      $('schoolSuggestions').innerHTML = schools.map((s) => `<option value="${escAttr(s)}"></option>`).join('');
+      const selectedSchool = normTxt($('inSchool').value);
+      const clsSet = new Set();
+      TEACHERS.filter((t) => t.role !== 'admin').forEach((t) => {
+        if (!selectedSchool || normTxt(t.school) === selectedSchool) {
+          getTeacherClasses(t).forEach((c) => { if (c !== '*') clsSet.add(c); });
+        }
+      });
+      $('classSuggestions').innerHTML = [...clsSet].sort().map((c) => `<option value="${escAttr(c)}"></option>`).join('');
+    }
+    $('inSchool').addEventListener('input', populateSchoolClassDatalists);
+
+    function applyInviteParamsFromUrl() {
+      try {
+        const params = new URLSearchParams(location.search);
+        const qSchool = (params.get('school') || '').trim();
+        const qCls = (params.get('cls') || '').trim();
+        const qGv = (params.get('gv') || '').trim();
+        const gvObj = qGv ? TEACHERS.find((t) => t.id === qGv) : null;
+        if (gvObj) activeInviteTeacherId = gvObj.id;
+        if (qSchool) $('inSchool').value = qSchool;
+        else if (gvObj && gvObj.role !== 'admin') $('inSchool').value = gvObj.school;
+        if (qCls) $('inClass').value = qCls;
+        if (qSchool || qCls || gvObj) {
+          const parts = [];
+          if ($('inSchool').value) parts.push(`🏫 ${$('inSchool').value}`);
+          if ($('inClass').value) parts.push(`Lớp ${$('inClass').value}`);
+          if (gvObj) parts.push(`GV: ${gvObj.name}`);
+          $('roomBannerTxt').textContent = `Phòng thi được mời: ${parts.join(' • ')}`;
+          $('roomBanner').hidden = false;
+        }
+      } catch (e) {}
+    }
+
+    $('clearRoomBtn').addEventListener('click', () => {
+      activeInviteTeacherId = '';
+      $('inSchool').value = '';
+      $('inClass').value = '';
+      $('roomBanner').hidden = true;
+      populateSchoolClassDatalists();
+      $('inSchool').focus();
+    });
+
     $('quickDemoBtn').addEventListener('click', () => {
       sfx.select();
       const names = ['Minh Quân', 'Gia Hân', 'Hoàng Nam', 'Khánh Linh', 'Tuấn Kiệt'];
-      const classes = ['10A1', '10A3', '10A7', '10A9'];
+      const demoSchools = [...new Set(TEACHERS.filter((t) => t.role !== 'admin').map((t) => t.school))];
+      const demoSchool = $('inSchool').value.trim() || demoSchools[0] || 'THPT Phan Chu Trinh';
+      const matchingTeachers = TEACHERS.filter((t) => t.role !== 'admin' && normTxt(t.school) === normTxt(demoSchool));
+      const poolClasses = matchingTeachers.flatMap((t) => getTeacherClasses(t)).filter((c) => c !== '*');
+      const classes = poolClasses.length ? poolClasses : ['10A1', '10A3', '10A7', '10A9'];
       $('inName').value = names[Math.floor(Math.random() * names.length)];
-      $('inClass').value = classes[Math.floor(Math.random() * classes.length)];
+      if (!$('inSchool').value.trim()) $('inSchool').value = demoSchool;
+      if (!$('inClass').value.trim()) $('inClass').value = classes[Math.floor(Math.random() * classes.length)];
       $('startErr').hidden = true;
       showToast('🎲 Đã tự điền thông tin thử nhanh!');
     });
@@ -2111,7 +2384,7 @@
         const parsed = JSON.parse($('jsonEditor').value);
         const problem = validateExam(parsed);
         if (problem) throw new Error(problem);
-        activePresetKey = 'custom';   // tránh bị đề Random ghi đè khi bắt đầu thi
+        activePresetKey = 'custom';
         markPresetCard('custom');
         examConfig = parsed;
         renderStartInfo();
@@ -2184,12 +2457,22 @@
 
     function startExam() {
       const name = $('inName').value.trim();
+      const school = $('inSchool').value.trim();
       const cls = $('inClass').value.trim();
-      if (!name || !cls) {
-        $('startErr').textContent = '⚠️ Vui lòng nhập Họ tên và Lớp (hoặc bấm "🎲 Thử nhanh").';
+      if (!name || !school || !cls) {
+        $('startErr').textContent = '⚠️ Vui lòng nhập đầy đủ Họ tên, Trường và Lớp (hoặc bấm "🎲 Thử nhanh").';
         $('startErr').hidden = false;
         sfx.warn();
         return;
+      }
+      let matchedTeacherId = activeInviteTeacherId;
+      if (!matchedTeacherId) {
+        const owner = TEACHERS.find((t) =>
+          t.role !== 'admin' &&
+          normTxt(t.school) === normTxt(school) &&
+          getTeacherClasses(t).some((c) => normTxt(c) === normTxt(cls))
+        );
+        if (owner) matchedTeacherId = owner.id;
       }
       $('startErr').hidden = true;
 
@@ -2213,7 +2496,7 @@
 
       const totalSec = Math.max(60, Math.round((examConfig.durationMinutes || 45) * 60));
       session = {
-        name, cls, code, monitor: doMonitor,
+        name, school, cls, teacherId: matchedTeacherId || '', code, monitor: doMonitor,
         startedAt: Date.now(), endAt: Date.now() + totalSec * 1000, totalSeconds: totalSec, leftSeconds: totalSec,
         tabSwitches: 0, p1, p2, p3,
         ans1: {}, ans2: {}, ans3: {}, flags: new Set()
@@ -2223,7 +2506,6 @@
       saveAutoSession();
 
       runLaunchCurtain(code, () => {
-        // Bắt đầu tính giờ SAU khi hết màn đếm ngược 3-2-1
         session.endAt = Date.now() + session.totalSeconds * 1000;
         session.leftSeconds = session.totalSeconds;
         saveAutoSession();
@@ -2233,7 +2515,7 @@
 
     function enterExamRoom() {
       $('hudCand').textContent = `${session.name} • Lớp ${session.cls}`;
-      $('hudCode').textContent = `Mã đề: ${session.code}`;
+      $('hudCode').textContent = `${session.school ? session.school + ' • ' : ''}Mã đề: ${session.code}`;
       $('hudWarn').hidden = session.tabSwitches === 0;
       if (session.tabSwitches > 0) $('hudWarn').textContent = `⚠️ Rời tab: ${session.tabSwitches}`;
 
@@ -2250,7 +2532,7 @@
     }
 
     $('startExamBtn').addEventListener('click', startExam);
-    [$('inName'), $('inClass')].forEach((el) => {
+    [$('inName'), $('inSchool'), $('inClass')].forEach((el) => {
       el.addEventListener('keydown', (e) => { if (e.key === 'Enter') startExam(); });
     });
 
@@ -2292,13 +2574,12 @@
         if (left <= 0) {
           clearInterval(timerId);
           showToast('⏰ Đã hết giờ làm bài! Hệ thống tự động nộp bài.');
-          gradeAndShowResult('time');
+          if (APPS_SCRIPT_URL) submitToBackendAndGrade('time'); else gradeAndShowResult('time');
         }
       };
       timerId = setInterval(timerTick, 250);
     }
 
-    /* Giám sát rời màn hình thi: tính 1 lần cho mỗi lần rời (đổi tab / cửa sổ khác / chia đôi màn hình) */
     function registerLeave() {
       if (awayFlag) return;
       awayFlag = true;
@@ -2309,13 +2590,13 @@
       saveAutoSession();
       if (teacherSettings.maxLeaves > 0 && session.tabSwitches >= teacherSettings.maxLeaves) {
         showToast(`🛡️ Rời màn hình thi ${session.tabSwitches} lần — hệ thống tự động nộp bài.`);
-        gradeAndShowResult('leave');
+        if (APPS_SCRIPT_URL) submitToBackendAndGrade('leave'); else gradeAndShowResult('leave');
       }
     }
     function registerReturn() {
       awayFlag = false;
       if (!session || session.submitted || currentScreenKey !== 'exam') return;
-      if (timerTick) timerTick(); // cập nhật đồng hồ ngay khi quay lại
+      if (timerTick) timerTick();
       if (session.monitor && session.tabSwitches > 0) {
         showToast(`⚠️ Bạn đã rời màn hình thi ${session.tabSwitches} lần — hệ thống có ghi nhận.`);
       }
@@ -2324,7 +2605,6 @@
     window.addEventListener('blur', registerLeave);
     window.addEventListener('focus', registerReturn);
 
-    // Cảnh báo khi vô tình F5 / đóng tab lúc đang thi
     window.addEventListener('beforeunload', (e) => {
       if (session && !session.submitted && currentScreenKey === 'exam') { e.preventDefault(); e.returnValue = ''; }
     });
@@ -2460,7 +2740,6 @@
     function renderExamRoom() {
       const body = $('examBody');
 
-      // FOCUS SLIDE MODE
       if (viewMode === 'focus') {
         const flat = getFlatQuestions();
         focusFlatIndex = Math.max(0, Math.min(focusFlatIndex, flat.length - 1));
@@ -2493,7 +2772,6 @@
         return;
       }
 
-      // SCROLL VIEW MODE
       let html = '', seq = 0;
       if (activePartFilter === 'all' || activePartFilter === '1') {
         html += `<div class="part-banner" id="secP1"><h2>PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn</h2><p>Chọn 1 phương án đúng nhất cho mỗi câu (${fmt2(examConfig.scoring.part1PerQuestion)} điểm/câu).</p></div>`;
@@ -2511,7 +2789,6 @@
       wireQuestionEvents(body);
     }
 
-    // Mode Switcher & Part Filter Tabs
     $('modeScrollBtn').addEventListener('click', () => {
       if (viewMode === 'scroll') return;
       viewMode = 'scroll'; sfx.tap();
@@ -2542,7 +2819,6 @@
       });
     });
 
-    // Keyboard shortcuts in Focus Mode
     document.addEventListener('keydown', (e) => {
       if (!session || currentScreenKey !== 'exam' || viewMode !== 'focus') return;
       if (!$('submitModal').hidden) return;
@@ -2639,7 +2915,6 @@
         const cls = [(session.ans3[i] || '').trim() ? 'done' : '', session.flags.has(`3-${i}`) ? 'flag' : '', isCur(3, i)].join(' ');
         return `<button type="button" class="nav-dot ${cls}" data-jp="3" data-ji="${i}">${i + 1}</button>`;
       }).join('');
-
     }
 
     $('mobNavFab').addEventListener('click', () => {
@@ -2671,7 +2946,7 @@
     $('cancelSubmitBtn').addEventListener('click', () => { $('submitModal').hidden = true; });
     $('confirmSubmitBtn').addEventListener('click', () => {
       $('submitModal').hidden = true;
-      gradeAndShowResult(false);
+      if (APPS_SCRIPT_URL) submitToBackendAndGrade(false); else gradeAndShowResult(false);
     });
 
     function animateOdometer(el, targetVal, dur = 1100) {
@@ -2686,12 +2961,157 @@
       requestAnimationFrame(frame);
     }
 
-    function gradeAndShowResult(autoSubmitted) {
-      if (!session || session.submitted) return;   // chống chấm 2 lần (ghi trùng lịch sử / Sheets)
+    async function submitToBackendAndGrade(autoSubmitted) {
+      if (!session || session.submitted) return;
       session.submitted = true;
       clearInterval(timerId);
       clearAutoSession();
-      $('submitModal').hidden = true;              // hết giờ lúc đang mở hộp xác nhận
+      $('submitModal').hidden = true;
+      if (autoSubmitted === 'time') session.leftSeconds = 0; else syncTimeLeft();
+      const usedSec = Math.max(1, session.totalSeconds - session.leftSeconds);
+
+      const answersPayload = { p1: {}, p2: {}, p3: {} };
+      session.p1.forEach((item, i) => { if (session.ans1[i] !== undefined) answersPayload.p1[item.id] = session.ans1[i]; });
+      session.p2.forEach((item, i) => { if (session.ans2[i]) answersPayload.p2[item.id] = session.ans2[i]; });
+      session.p3.forEach((item, i) => { if ((session.ans3[i] || '').trim() !== '') answersPayload.p3[item.id] = session.ans3[i].trim(); });
+
+      const payload = {
+        timestamp: new Date().toLocaleString('vi-VN'),
+        name: session.name,
+        school: session.school || '',
+        cls: session.cls,
+        teacherId: session.teacherId || '',
+        code: session.code,
+        presetKey: activePresetKey === 'phys10' ? 'phys10' : 'math10',
+        answers: answersPayload,
+        preventDuplicate: false,
+        timeUsed: formatTime(usedSec),
+        tabSwitches: session.tabSwitches
+      };
+
+      let backendGraded = null;
+      if (APPS_SCRIPT_URL) {
+        $('sheetStatus').textContent = '⏳ Đang gửi bài & chấm điểm kín trên máy chủ Google...';
+        try {
+          const res = await fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          const txt = await res.text();
+          const json = JSON.parse(txt);
+          if (json && json.status === 'ok' && json.graded) {
+            backendGraded = json.graded;
+            $('sheetStatus').textContent = '☁️ Đã chấm kín & lưu điểm vào Google Sheets!';
+          } else {
+            $('sheetStatus').textContent = '☁️ Đã gửi bài lên Google Sheets.';
+          }
+        } catch (err) {
+          await fetch(APPS_SCRIPT_URL, {
+            method: 'POST', mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          }).catch(() => {});
+          $('sheetStatus').textContent = '☁️ Đã gửi bài đi Google Sheets (chấm dự phòng trên máy).';
+        }
+      }
+
+      if (backendGraded) {
+        const sc = examConfig.scoring;
+        const p1Max = session.p1.length * sc.part1PerQuestion;
+        const p2Max = session.p2.length * (sc.part2Scale[sc.part2Scale.length - 1] || 1);
+        const p3Max = session.p3.length * sc.part3PerQuestion;
+        const maxTotal = Math.max(0.01, p1Max + p2Max + p3Max);
+
+        const p1Details = session.p1.map((item, i) => {
+          const info = (backendGraded.review && backendGraded.review.p1 && backendGraded.review.p1[item.id]) || {};
+          return { item, idx: i, chosen: info.chosen, ok: !!info.ok, pts: info.pts || 0, max: sc.part1PerQuestion };
+        });
+        const p2Details = session.p2.map((item, i) => {
+          const info = (backendGraded.review && backendGraded.review.p2 && backendGraded.review.p2[item.id]) || {};
+          const userMap = {};
+          (info.subs || []).forEach((s, si) => { if (s.user !== undefined) userMap[si] = s.user; });
+          return { item, idx: i, userMap, rightCnt: info.rightCnt || 0, pts: info.pts || 0, max: sc.part2Scale[4] || 1 };
+        });
+        const p3Details = session.p3.map((item, i) => {
+          const info = (backendGraded.review && backendGraded.review.p3 && backendGraded.review.p3[item.id]) || {};
+          return { item, idx: i, raw: info.raw || '', val: parseNumInput(info.raw || ''), ok: !!info.ok, pts: info.pts || 0, max: sc.part3PerQuestion };
+        });
+
+        const totalScore = backendGraded.totalScore;
+        const rank = totalScore >= 9 ? '🏆 Xuất sắc đỉnh cao!' : totalScore >= 8 ? '🌟 Thành tích Giỏi!' : totalScore >= 6.5 ? '👍 Kết quả Khá!' : totalScore >= 5 ? '📘 Đạt yêu cầu' : '💪 Cần ôn luyện thêm';
+
+        lastResult = {
+          name: session.name, school: session.school || '', cls: session.cls, teacherId: session.teacherId || '', code: session.code,
+          usedSec, tabSwitches: session.tabSwitches, autoSubmitted,
+          totalScore, p1Score: backendGraded.p1Score, p1Max, p1Right: backendGraded.p1Right,
+          p2Score: backendGraded.p2Score, p2Max, p2Full: backendGraded.p2Full, p2SubRight: backendGraded.p2SubRight, p2SubTotal: backendGraded.p2SubTotal,
+          p3Score: backendGraded.p3Score, p3Max, p3Right: backendGraded.p3Right,
+          p1Details, p2Details, p3Details
+        };
+
+        saveHistory({
+          title: examConfig.title, name: session.name, school: session.school || '', cls: session.cls,
+          teacherId: session.teacherId || '', code: session.code,
+          score: totalScore, p1: backendGraded.p1Score, p2: backendGraded.p2Score, p3: backendGraded.p3Score,
+          timeUsed: formatTime(usedSec), tabSwitches: session.tabSwitches,
+          date: new Date().toLocaleString('vi-VN')
+        });
+
+        $('resStatusBadge').textContent = '✅ ĐÃ CHẤM KÍN TRÊN MÁY CHỦ GOOGLE';
+        $('resRankTitle').textContent = rank;
+        $('resCandInfo').textContent = `${session.name} • ${session.school ? session.school + ' • ' : ''}Lớp ${session.cls} • Mã đề ${session.code}`;
+        $('resMetaBadges').innerHTML = `
+          <span class="badge">⏱️ Thời gian làm: ${formatTime(usedSec)}</span>
+          <span class="badge ${session.tabSwitches > 0 ? 'danger' : 'teal'}">🛡️ Chuyển tab: ${session.tabSwitches} lần</span>
+        `;
+        $('resP1Score').textContent = `${fmt2(backendGraded.p1Score)} / ${fmt2(p1Max)} đ`;
+        $('resP1Sub').textContent = `Đúng ${backendGraded.p1Right}/${session.p1.length} câu`;
+        $('resP2Score').textContent = `${fmt2(backendGraded.p2Score)} / ${fmt2(p2Max)} đ`;
+        $('resP2Sub').textContent = `Đúng ${backendGraded.p2SubRight}/${backendGraded.p2SubTotal} ý (${backendGraded.p2Full}/${session.p2.length} câu trọn điểm)`;
+        $('resP3Score').textContent = `${fmt2(backendGraded.p3Score)} / ${fmt2(p3Max)} đ`;
+        $('resP3Sub').textContent = `Đúng ${backendGraded.p3Right}/${session.p3.length} câu`;
+
+        $('scoreRingFg').style.strokeDashoffset = '440';
+        $('resP1Bar').style.width = '0%';
+        $('resP2Bar').style.width = '0%';
+        $('resP3Bar').style.width = '0%';
+        $('resTotalScore').textContent = '0,00';
+
+        $('reviewSection').hidden = !teacherSettings.showReview;
+        $('leaderboardCard').hidden = !teacherSettings.showLeaderboard;
+        $('jumpLbBtn').hidden = !teacherSettings.showLeaderboard;
+        if (teacherSettings.showReview) renderReview('all');
+        if (teacherSettings.showLeaderboard) loadLeaderboard(true);
+
+        switchScreen('result', () => {
+          const revActive = $('revFilter').querySelector('.seg-tab.on');
+          moveSlider($('revFilter'), $('revSlider'), revActive);
+          setTimeout(() => {
+            const ringOffset = 440 * (1 - Math.min(1, totalScore / maxTotal));
+            $('scoreRingFg').style.strokeDashoffset = ringOffset.toFixed(1);
+            $('resP1Bar').style.width = `${p1Max ? Math.round((backendGraded.p1Score / p1Max) * 100) : 0}%`;
+            $('resP2Bar').style.width = `${p2Max ? Math.round((backendGraded.p2Score / p2Max) * 100) : 0}%`;
+            $('resP3Bar').style.width = `${p3Max ? Math.round((backendGraded.p3Score / p3Max) * 100) : 0}%`;
+            animateOdometer($('resTotalScore'), totalScore, 1150);
+            if (totalScore >= 8) { sfx.win(); fireConfetti(true); }
+            else if (totalScore >= 5) { sfx.done(); fireConfetti(false); }
+            else sfx.done();
+          }, 120);
+        });
+        return;
+      }
+
+      session.submitted = false;
+      gradeAndShowResult(autoSubmitted);
+    }
+
+    function gradeAndShowResult(autoSubmitted) {
+      if (!session || session.submitted) return;
+      session.submitted = true;
+      clearInterval(timerId);
+      clearAutoSession();
+      $('submitModal').hidden = true;
       if (autoSubmitted === 'time') session.leftSeconds = 0; else syncTimeLeft();
       const usedSec = Math.max(1, session.totalSeconds - session.leftSeconds);
       const sc = examConfig.scoring;
@@ -2735,14 +3155,15 @@
       const rank = totalScore >= 9 ? '🏆 Xuất sắc đỉnh cao!' : totalScore >= 8 ? '🌟 Thành tích Giỏi!' : totalScore >= 6.5 ? '👍 Kết quả Khá!' : totalScore >= 5 ? '📘 Đạt yêu cầu' : '💪 Cần ôn luyện thêm';
 
       lastResult = {
-        name: session.name, cls: session.cls, code: session.code,
+        name: session.name, school: session.school || '', cls: session.cls, teacherId: session.teacherId || '', code: session.code,
         usedSec, tabSwitches: session.tabSwitches, autoSubmitted,
         totalScore, p1Score, p1Max, p1Right, p2Score, p2Max, p2Full, p2SubRight, p2SubTotal, p3Score, p3Max, p3Right,
         p1Details, p2Details, p3Details
       };
 
       saveHistory({
-        title: examConfig.title, name: session.name, cls: session.cls, code: session.code,
+        title: examConfig.title, name: session.name, school: session.school || '', cls: session.cls,
+        teacherId: session.teacherId || '', code: session.code,
         score: totalScore, p1: p1Score, p2: p2Score, p3: p3Score,
         timeUsed: formatTime(usedSec), tabSwitches: session.tabSwitches,
         date: new Date().toLocaleString('vi-VN')
@@ -2751,7 +3172,7 @@
       $('resStatusBadge').textContent = autoSubmitted === 'leave' ? '🛡️ ĐÃ TỰ ĐỘNG NỘP BÀI — RỜI MÀN HÌNH THI QUÁ SỐ LẦN CHO PHÉP'
         : autoSubmitted ? '⏰ HẾT GIỜ — ĐÃ TỰ ĐỘNG NỘP BÀI' : '✅ ĐÃ NỘP BÀI & CHẤM ĐIỂM TỰ ĐỘNG';
       $('resRankTitle').textContent = rank;
-      $('resCandInfo').textContent = `${session.name} • Lớp ${session.cls} • Mã đề ${session.code}`;
+      $('resCandInfo').textContent = `${session.name} • ${session.school ? session.school + ' • ' : ''}Lớp ${session.cls} • Mã đề ${session.code}`;
       $('resMetaBadges').innerHTML = `
         <span class="badge">⏱️ Thời gian làm: ${formatTime(usedSec)}</span>
         <span class="badge ${session.tabSwitches > 0 ? 'danger' : 'teal'}">🛡️ Chuyển tab: ${session.tabSwitches} lần</span>
@@ -2763,7 +3184,6 @@
       $('resP3Score').textContent = `${fmt2(p3Score)} / ${fmt2(p3Max)} đ`;
       $('resP3Sub').textContent = `Đúng ${p3Right}/${session.p3.length} câu`;
 
-      // Reset bars & ring before transition
       $('scoreRingFg').style.strokeDashoffset = '440';
       $('resP1Bar').style.width = '0%';
       $('resP2Bar').style.width = '0%';
@@ -2805,7 +3225,7 @@
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({
           timestamp: new Date().toLocaleString('vi-VN'),
-          name: r.name, cls: r.cls, code: r.code,
+          name: r.name, school: r.school || '', cls: r.cls, teacherId: r.teacherId || '', code: r.code,
           totalScore: r.totalScore, p1: r.p1Score, p2: r.p2Score, p3: r.p3Score,
           timeUsed: formatTime(r.usedSec), tabSwitches: r.tabSwitches
         })
@@ -2919,7 +3339,7 @@
       const txt =
         `📋 KẾT QUẢ THI ONLINE\n` +
         `• Đề: ${examConfig.title}\n` +
-        `• Thí sinh: ${r.name} — Lớp: ${r.cls} (Mã đề ${r.code})\n` +
+        `• Thí sinh: ${r.name}${r.school ? ' — ' + r.school : ''} — Lớp: ${r.cls} (Mã đề ${r.code})\n` +
         `• TỔNG ĐIỂM: ${fmt2(r.totalScore)} / 10,00\n` +
         `  - Phần I (Trắc nghiệm): ${fmt2(r.p1Score)}/${fmt2(r.p1Max)}đ (${r.p1Right}/${r.p1Details.length} câu)\n` +
         `  - Phần II (Đúng/Sai): ${fmt2(r.p2Score)}/${fmt2(r.p2Max)}đ (${r.p2SubRight}/${r.p2SubTotal} ý)\n` +
@@ -2949,10 +3369,10 @@
       }
     });
 
-
     /* ==================== LEADERBOARD & GOOGLE SHEETS SYNC (doGet) ==================== */
     let cachedSheetRows = [];
-    let sheetFetchMode = 'pending'; // 'sheet' | 'local' | 'pending'
+    let sheetFetchMode = 'pending';
+    let lbFirstRenderAfterSubmit = false;
 
     function parseTimeToSec(str) {
       if (!str) return 999999;
@@ -2964,7 +3384,9 @@
       return loadHistory().map((h) => ({
         timestamp: h.date || '',
         name: h.name || '',
+        school: h.school || '',
         cls: h.cls || '',
+        teacherId: h.teacherId || '',
         code: h.code || '',
         totalScore: Number(h.score) || 0,
         p1: Number(h.p1) || 0,
@@ -2996,7 +3418,9 @@
           cachedSheetRows = json.rows.map((r) => ({
             timestamp: String(r.timestamp || ''),
             name: String(r.name || ''),
+            school: String(r.school || ''),
             cls: String(r.cls || ''),
+            teacherId: String(r.teacherId || ''),
             code: String(r.code || ''),
             totalScore: Number(String(r.totalScore).replace(',', '.')) || 0,
             p1: Number(String(r.p1).replace(',', '.')) || 0,
@@ -3020,18 +3444,21 @@
       if (!lastResult) return list;
       const myTime = formatTime(lastResult.usedSec);
       const matchIdx = list.findIndex((r) =>
-        r.name.trim().toLowerCase() === lastResult.name.trim().toLowerCase() &&
-        r.cls.trim().toLowerCase() === lastResult.cls.trim().toLowerCase() &&
+        normTxt(r.name) === normTxt(lastResult.name) &&
+        normTxt(r.cls) === normTxt(lastResult.cls) &&
         String(r.code) === String(lastResult.code) &&
         Math.abs(r.totalScore - lastResult.totalScore) < 0.02
       );
       if (matchIdx >= 0) {
         list[matchIdx].isMe = true;
+        if (!list[matchIdx].school && lastResult.school) list[matchIdx].school = lastResult.school;
       } else {
         list.push({
           timestamp: new Date().toLocaleString('vi-VN'),
           name: lastResult.name,
+          school: lastResult.school || '',
           cls: lastResult.cls,
+          teacherId: lastResult.teacherId || '',
           code: lastResult.code,
           totalScore: lastResult.totalScore,
           p1: lastResult.p1Score,
@@ -3058,12 +3485,14 @@
       $('lbMyRankTxt').textContent = '⏳ Đang đồng bộ bảng xếp hạng...';
       $('lbPodium').innerHTML = '';
       $('lbTableWrap').innerHTML = '';
+      lbFirstRenderAfterSubmit = afterSubmitDelay;
       if (afterSubmitDelay && APPS_SCRIPT_URL) {
         await new Promise((res) => setTimeout(res, 1400));
       }
       const data = await fetchSheetRecords();
       const merged = mergeCurrentResultIntoRows(data.rows);
       renderLeaderboardUI(merged, data.source);
+      lbFirstRenderAfterSubmit = false;
     }
 
     function renderLeaderboardUI(allRows, source) {
@@ -3071,26 +3500,39 @@
       badge.textContent = source === 'sheet' ? '☁️ Trực tuyến • Google Sheets' : '💻 BXH trên thiết bị này';
       badge.className = source === 'sheet' ? 'badge teal' : 'badge accent';
 
-      // Populate class filter
-      const sel = $('lbClassFilter');
-      const prevVal = sel.value;
-      const classes = [...new Set(allRows.map((r) => r.cls.trim()).filter(Boolean))].sort();
-      sel.innerHTML = `<option value="all">Tất cả lớp (${allRows.length})</option>` +
-        classes.map((c) => `<option value="${escAttr(c)}">Lớp ${esc(c)}</option>`).join('');
-      if (classes.includes(prevVal)) sel.value = prevVal;
+      const schSel = $('lbSchoolFilter');
+      const prevSch = schSel.value;
+      const schools = [...new Set(allRows.map((r) => r.school.trim()).filter(Boolean))].sort();
+      schSel.innerHTML = `<option value="all">Tất cả trường (${allRows.length})</option>` +
+        schools.map((s) => `<option value="${escAttr(s)}">${esc(s)}</option>`).join('');
+      if (lbFirstRenderAfterSubmit && lastResult && lastResult.school && schools.includes(lastResult.school.trim())) {
+        schSel.value = lastResult.school.trim();
+      } else if (schools.includes(prevSch)) {
+        schSel.value = prevSch;
+      }
 
-      const activeCls = sel.value;
-      const filtered = activeCls === 'all' ? allRows : allRows.filter((r) => r.cls.trim() === activeCls);
+      const activeSch = schSel.value;
+      const bySchool = activeSch === 'all' ? allRows : allRows.filter((r) => normTxt(r.school) === normTxt(activeSch));
+
+      const clsSel = $('lbClassFilter');
+      const prevCls = clsSel.value;
+      const classes = [...new Set(bySchool.map((r) => r.cls.trim()).filter(Boolean))].sort();
+      clsSel.innerHTML = `<option value="all">Tất cả lớp (${bySchool.length})</option>` +
+        classes.map((c) => `<option value="${escAttr(c)}">Lớp ${esc(c)}</option>`).join('');
+      if (classes.includes(prevCls)) clsSel.value = prevCls;
+
+      const activeCls = clsSel.value;
+      const filtered = activeCls === 'all' ? bySchool : bySchool.filter((r) => normTxt(r.cls) === normTxt(activeCls));
       const ranked = sortRanked(filtered);
 
       const myRankIdx = ranked.findIndex((r) => r.isMe);
+      const scopeTag = [activeSch !== 'all' ? activeSch : '', activeCls !== 'all' ? `Lớp ${activeCls}` : ''].filter(Boolean).join(' • ');
       if (myRankIdx >= 0) {
-        $('lbMyRankTxt').innerHTML = `🏅 Thứ hạng của bạn: <strong style="color:var(--primary)">#${myRankIdx + 1} / ${ranked.length} thí sinh</strong>${activeCls !== 'all' ? ` (Lớp ${esc(activeCls)})` : ''} • Xếp theo Điểm cao nhất → Thời gian nhanh nhất.`;
+        $('lbMyRankTxt').innerHTML = `🏅 Thứ hạng của bạn: <strong style="color:var(--primary)">#${myRankIdx + 1} / ${ranked.length} thí sinh</strong>${scopeTag ? ` (${esc(scopeTag)})` : ''} • Xếp theo Điểm cao nhất → Thời gian nhanh nhất.`;
       } else {
-        $('lbMyRankTxt').textContent = `Tổng cộng ${ranked.length} lượt thi đã ghi nhận.`;
+        $('lbMyRankTxt').textContent = `Tổng cộng ${ranked.length} lượt thi đã ghi nhận${scopeTag ? ` (${scopeTag})` : ''}.`;
       }
 
-      // Top 3 Podium
       const top3 = ranked.slice(0, 3);
       if (top3.length >= 1) {
         const medals = ['🥇', '🥈', '🥉'];
@@ -3099,7 +3541,7 @@
           <div class="pod-item ${clsNames[i]}" style="animation-delay:${i * 0.08}s">
             <span class="pod-medal">${medals[i]}</span>
             <div class="pod-name" title="${escAttr(r.name)}">${esc(r.name)}${r.isMe ? ' (Bạn)' : ''}</div>
-            <div class="pod-cls">Lớp ${esc(r.cls || '—')} • Mã ${esc(r.code || '—')}</div>
+            <div class="pod-cls">${r.school ? esc(r.school) + ' • ' : ''}Lớp ${esc(r.cls || '—')}</div>
             <div class="pod-score ${r.totalScore >= 5 ? 'score-pass' : 'score-fail'}">${fmt2(r.totalScore)} đ</div>
             <div class="pod-time">⏱️ ${esc(r.timeUsed || '—')}</div>
           </div>
@@ -3108,7 +3550,6 @@
         $('lbPodium').innerHTML = '';
       }
 
-      // Full table
       if (!ranked.length) {
         $('lbTableWrap').innerHTML = `<p style="color:var(--text-soft);text-align:center;padding:16px">Chưa có dữ liệu xếp hạng.</p>`;
       } else {
@@ -3117,7 +3558,7 @@
             <table class="data-tbl">
               <thead>
                 <tr>
-                  <th>Hạng</th><th>Họ và tên</th><th>Lớp</th><th>Tổng điểm</th>
+                  <th>Hạng</th><th>Họ và tên</th><th>Trường</th><th>Lớp</th><th>Tổng điểm</th>
                   <th>P.I / P.II / P.III</th><th>Thời gian</th><th>Rời tab</th>
                 </tr>
               </thead>
@@ -3126,6 +3567,7 @@
                   <tr class="${r.isMe ? 'is-me' : ''}">
                     <td><span class="rank-num ${i < 3 ? 'rank-' + (i + 1) : ''}">${i + 1}</span></td>
                     <td>${esc(r.name)} ${r.isMe ? '<span class="badge" style="font-size:0.65rem;padding:2px 7px">Bạn</span>' : ''}</td>
+                    <td style="font-size:0.82rem;color:var(--text-muted)">${esc(r.school || '—')}</td>
                     <td>${esc(r.cls || '—')}</td>
                     <td class="${r.totalScore >= 5 ? 'score-pass' : 'score-fail'}" style="font-family:var(--font-mono);font-size:0.96rem">${fmt2(r.totalScore)}</td>
                     <td style="font-family:var(--font-mono);font-size:0.8rem;color:var(--text-muted)">${fmt2(r.p1)} / ${fmt2(r.p2)} / ${fmt2(r.p3)}</td>
@@ -3139,10 +3581,14 @@
       }
 
       $('lbNote').innerHTML = source === 'local'
-        ? 'ℹ️ <b>Mẹo bật BXH chung cả lớp:</b> Thêm hàm <code>doGet(e)</code> vào <code>Code.gs</code> rồi chọn <i>Triển khai → Quản lý các bản triển khai → Sửa → Phiên bản mới</i> (giữ nguyên link cũ).'
-        : '✅ Bảng xếp hạng đang lấy trực tiếp theo thời gian thực từ Google Trang tính của lớp.';
+        ? 'ℹ️ <b>Mẹo bật BXH chung cả lớp:</b> Cập nhật hàm <code>doGet(e)</code> trong <code>Code.gs</code> rồi chọn <i>Triển khai → Quản lý các bản triển khai → Sửa → Phiên bản mới</i>.'
+        : '✅ Bảng xếp hạng đang lấy trực tiếp theo thời gian thực từ Google Trang tính.';
     }
 
+    $('lbSchoolFilter').addEventListener('change', () => {
+      $('lbClassFilter').value = 'all';
+      renderLeaderboardUI(mergeCurrentResultIntoRows(cachedSheetRows), sheetFetchMode);
+    });
     $('lbClassFilter').addEventListener('change', () => {
       renderLeaderboardUI(mergeCurrentResultIntoRows(cachedSheetRows), sheetFetchMode);
     });
@@ -3152,12 +3598,79 @@
       $('leaderboardCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
-    /* ==================== TEACHER MODE (CHẾ ĐỘ GIÁO VIÊN) ==================== */
-    let tcActiveTab = 'scores';
+    /* ==================== MULTI-TEACHER MODE & CLASS MANAGEMENT ==================== */
+    let tcActiveTab = 'classes';
+    let teacherFailCount = 0;
+    let teacherLockUntil = 0;
+
+    function isAdminTeacher(t) {
+      return !!t && (t.role === 'admin' || getTeacherClasses(t).includes('*'));
+    }
+
+    function getTeacherScopedRows(allRows) {
+      if (!currentTeacher) return [];
+      if (isAdminTeacher(currentTeacher)) return allRows;
+      const myClasses = getTeacherClasses(currentTeacher).map(normTxt);
+      const mySchool = normTxt(currentTeacher.school);
+      return allRows.filter((r) => {
+        if (r.teacherId && r.teacherId === currentTeacher.id) return true;
+        const rowCls = normTxt(r.cls);
+        if (!myClasses.includes(rowCls)) return false;
+        const rowSch = normTxt(r.school);
+        return !rowSch || rowSch === mySchool;
+      });
+    }
+
+    function buildClassInviteUrl(school, cls, teacherId) {
+      const url = new URL(location.origin + location.pathname);
+      if (school) url.searchParams.set('school', school);
+      if (cls) url.searchParams.set('cls', cls);
+      if (teacherId) url.searchParams.set('gv', teacherId);
+      return url.toString();
+    }
+
+    function copyTextWithToast(txt, okMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast(okMsg));
+      } else {
+        prompt('Copy nội dung:', txt);
+      }
+    }
+
+    function switchTeacherTab(tabKey) {
+      tcActiveTab = tabKey;
+      $('tcTabs').querySelectorAll('.seg-tab').forEach((b) => b.classList.toggle('on', b.dataset.tc === tabKey));
+      const activeBtn = $('tcTabs').querySelector(`.seg-tab[data-tc="${tabKey}"]`);
+      moveSlider($('tcTabs'), $('tcSlider'), activeBtn);
+      $('tcPaneClasses').hidden = tabKey !== 'classes';
+      $('tcPaneScores').hidden = tabKey !== 'scores';
+      $('tcPaneConfig').hidden = tabKey !== 'config';
+      $('tcPaneKey').hidden = tabKey !== 'key';
+      if (tabKey === 'key') renderTeacherAnswerKey();
+    }
+
+    function updateTeacherHeaderUI() {
+      if (!currentTeacher) return;
+      const admin = isAdminTeacher(currentTeacher);
+      const myCls = getTeacherClasses(currentTeacher);
+      $('tcRoleBadge').textContent = admin
+        ? `👑 QUẢN TRỊ VIÊN • ${currentTeacher.id}`
+        : `👨‍🏫 GIÁO VIÊN • ${currentTeacher.id} • ${currentTeacher.subject}`;
+      $('tcWelcomeTitle').textContent = `${currentTeacher.name}`;
+      $('tcWelcomeSub').textContent = admin
+        ? 'Toàn quyền quản lý tất cả Trường & Lớp trong hệ thống'
+        : `🏫 ${currentTeacher.school} • Phụ trách ${myCls.length} lớp: ${myCls.length ? myCls.join(', ') : '(chưa thêm lớp)'}`;
+      $('tcCopyExamLinkBtn').textContent = admin ? '🔗 Copy link phòng thi chung' : '🔗 Copy link trường tôi';
+      $('tcAddClassRow').hidden = admin;
+      $('tcFilterSchool').hidden = !admin;
+      $('tcClassScopeHint').textContent = admin
+        ? 'Bạn đang đăng nhập quyền Quản trị tổng — hiển thị toàn bộ các lớp từ mọi trường.'
+        : `Chỉ hiển thị dữ liệu thuộc ${currentTeacher.school} và các lớp bạn phụ trách. Bạn có thể thêm/xóa lớp ngay tại đây.`;
+    }
 
     function openTeacherStudio() {
-      teacherUnlocked = true;
-      $('openEditorBtn').hidden = false;
+      if (!teacherUnlocked || !currentTeacher) return;
+      updateTeacherHeaderUI();
       $('tcDurationIn').value = examConfig.durationMinutes || 45;
       $('tcMaxLeaveIn').value = teacherSettings.maxLeaves || 0;
       $('tcShowLbChk').checked = !!teacherSettings.showLeaderboard;
@@ -3167,78 +3680,303 @@
       renderTeacherAnswerKey();
 
       switchScreen('teacher', () => {
-        const activeBtn = $('tcTabs').querySelector('.seg-tab.on');
-        moveSlider($('tcTabs'), $('tcSlider'), activeBtn);
+        switchTeacherTab(tcActiveTab);
         loadTeacherScores();
       });
     }
 
     $('openTeacherBtn').addEventListener('click', () => {
       sfx.tap();
-      if (teacherUnlocked || !ADMIN_CODE) {
+      if (!Array.isArray(TEACHERS) || TEACHERS.length === 0) {
+        sfx.warn();
+        showToast('🔒 Chưa có tài khoản giáo viên nào được cấu hình.');
+        return;
+      }
+      if (teacherUnlocked && currentTeacher) {
         openTeacherStudio();
         return;
       }
+      $('teacherPinIn').type = 'password';
+      $('togglePinEye').textContent = '👁️';
       $('teacherPinIn').value = '';
       $('teacherPinErr').hidden = true;
       $('teacherLoginModal').hidden = false;
       setTimeout(() => $('teacherPinIn').focus(), 80);
     });
 
+    $('togglePinEye').addEventListener('click', () => {
+      const inp = $('teacherPinIn');
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      $('togglePinEye').textContent = show ? '🙈' : '👁️';
+      inp.focus();
+    });
+
     $('cancelTeacherLoginBtn').addEventListener('click', () => { $('teacherLoginModal').hidden = true; });
+    $('teacherLoginModal').addEventListener('click', (e) => {
+      if (e.target === $('teacherLoginModal')) $('teacherLoginModal').hidden = true;
+    });
+
     function attemptTeacherLogin() {
+      const now = Date.now();
+      if (now < teacherLockUntil) {
+        const waitSec = Math.ceil((teacherLockUntil - now) / 1000);
+        sfx.warn();
+        $('teacherPinErr').textContent = `⏳ Nhập sai quá nhiều lần. Vui lòng thử lại sau ${waitSec} giây.`;
+        $('teacherPinErr').hidden = false;
+        return;
+      }
       const pin = $('teacherPinIn').value.trim();
-      if (pin === ADMIN_CODE) {
+      if (!pin) {
+        sfx.warn();
+        $('teacherPinErr').textContent = '⚠️ Vui lòng nhập mã giáo viên.';
+        $('teacherPinErr').hidden = false;
+        $('teacherPinIn').focus();
+        return;
+      }
+      const found = findTeacherByCode(pin);
+      if (found) {
+        teacherFailCount = 0;
+        teacherLockUntil = 0;
+        currentTeacher = found;
+        teacherUnlocked = true;
+        try { sessionStorage.setItem(TC_AUTH_KEY, found.id); } catch (e) {}
+        tcActiveTab = 'classes';
+        $('teacherPinIn').value = '';
+        $('teacherPinErr').hidden = true;
         $('teacherLoginModal').hidden = true;
         sfx.select();
         openTeacherStudio();
+        showToast(`👋 Xin chào ${found.name}!`);
       } else {
+        teacherFailCount++;
         sfx.warn();
-        $('teacherPinErr').textContent = '❌ Sai mã giáo viên! Vui lòng kiểm tra lại.';
+        if (teacherFailCount >= 5) {
+          teacherLockUntil = Date.now() + 15000;
+          teacherFailCount = 0;
+          $('teacherPinErr').textContent = '🔒 Bạn đã nhập sai 5 lần! Tạm khóa đăng nhập trong 15 giây.';
+        } else {
+          $('teacherPinErr').textContent = `❌ Sai mã giáo viên! (Còn ${5 - teacherFailCount} lần thử)`;
+        }
         $('teacherPinErr').hidden = false;
+        $('teacherPinIn').value = '';
+        $('teacherPinIn').focus();
       }
     }
     $('confirmTeacherLoginBtn').addEventListener('click', attemptTeacherLogin);
-    $('teacherPinIn').addEventListener('keydown', (e) => { if (e.key === 'Enter') attemptTeacherLogin(); });
+    $('teacherPinIn').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') attemptTeacherLogin();
+      else if (e.key === 'Escape') $('teacherLoginModal').hidden = true;
+    });
 
     $('tcExitBtn').addEventListener('click', () => {
       sfx.tap();
+      currentTeacher = null;
+      teacherUnlocked = false;
+      try { sessionStorage.removeItem(TC_AUTH_KEY); } catch (e) {}
+      $('openEditorBtn').hidden = true;
+      populateSchoolClassDatalists();
       renderStartInfo();
       checkResumeBanner();
       switchScreen('start');
+      showToast('🔒 Đã khóa chế độ giáo viên và quay về sảnh.');
     });
 
     $('tcCopyExamLinkBtn').addEventListener('click', () => {
-      const cleanUrl = location.origin + location.pathname;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(cleanUrl).then(() => showToast('🔗 Đã copy link phòng thi! Dán gửi vào nhóm lớp Zalo.'));
-      } else {
-        prompt('Copy link phòng thi gửi học sinh:', cleanUrl);
-      }
+      if (!currentTeacher) return;
+      const url = isAdminTeacher(currentTeacher)
+        ? (location.origin + location.pathname)
+        : buildClassInviteUrl(currentTeacher.school, '', currentTeacher.id);
+      copyTextWithToast(url, '🔗 Đã copy link phòng thi! Dán gửi vào nhóm Zalo.');
     });
 
-    // Teacher Tabs
     $('tcTabs').querySelectorAll('.seg-tab').forEach((btn) => {
       btn.addEventListener('click', () => {
         sfx.tap();
-        $('tcTabs').querySelectorAll('.seg-tab').forEach((b) => b.classList.remove('on'));
-        btn.classList.add('on');
-        moveSlider($('tcTabs'), $('tcSlider'), btn);
-        tcActiveTab = btn.dataset.tc;
-        $('tcPaneScores').hidden = tcActiveTab !== 'scores';
-        $('tcPaneConfig').hidden = tcActiveTab !== 'config';
-        $('tcPaneKey').hidden = tcActiveTab !== 'key';
-        if (tcActiveTab === 'key') renderTeacherAnswerKey();
+        switchTeacherTab(btn.dataset.tc);
       });
+    });
+
+    function handleAddClass() {
+      if (!currentTeacher || isAdminTeacher(currentTeacher)) return;
+      const clsName = $('tcNewClassIn').value.trim().toUpperCase();
+      if (!clsName) { showToast('⚠️ Hãy nhập tên lớp cần thêm (VD: 10A8).'); return; }
+      const list = getTeacherClasses(currentTeacher);
+      if (list.some((c) => normTxt(c) === normTxt(clsName))) {
+        showToast(`Lớp ${clsName} đã có trong danh sách của bạn.`);
+        return;
+      }
+      list.push(clsName);
+      setTeacherClasses(currentTeacher, list);
+      $('tcNewClassIn').value = '';
+      updateTeacherHeaderUI();
+      populateSchoolClassDatalists();
+      renderTeacherClassesPane(getTeacherScopedRows(cachedSheetRows));
+      renderTeacherAnalytics(getTeacherScopedRows(cachedSheetRows));
+      sfx.select();
+      showToast(`✅ Đã thêm lớp ${clsName} vào danh sách quản lý!`);
+    }
+    $('tcAddClassBtn').addEventListener('click', handleAddClass);
+    $('tcNewClassIn').addEventListener('keydown', (e) => { if (e.key === 'Enter') handleAddClass(); });
+
+    function exportRowsToCsv(rows, filenamePrefix) {
+      if (!rows.length) { showToast('Không có dữ liệu để xuất!'); return; }
+      const qCsv = (v) => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+      const header = ['STT', 'Thời gian nộp', 'Họ và tên', 'Trường', 'Lớp', 'Mã đề', 'Tổng điểm', 'Phần I', 'Phần II', 'Phần III', 'Thời gian làm', 'Chuyển tab', 'Mã GV'];
+      const lines = [header.map(qCsv).join(',')].concat(
+        rows.map((r, i) => [i + 1, r.timestamp, r.name, r.school, r.cls, r.code, r.totalScore, r.p1, r.p2, r.p3, r.timeUsed, r.tabSwitches, r.teacherId].map(qCsv).join(','))
+      );
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${filenamePrefix}-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      showToast('📥 Đã xuất file CSV mở được bằng Excel!');
+    }
+
+    function renderTeacherClassesPane(scopedRows) {
+      if (!currentTeacher) return;
+      const admin = isAdminTeacher(currentTeacher);
+      const cardsData = [];
+
+      if (admin) {
+        const pairMap = new Map();
+        TEACHERS.filter((t) => t.role !== 'admin').forEach((t) => {
+          getTeacherClasses(t).forEach((c) => {
+            const k = `${normTxt(t.school)}|${normTxt(c)}`;
+            if (!pairMap.has(k)) pairMap.set(k, { school: t.school, cls: c, gvName: t.name, gvId: t.id });
+          });
+        });
+        scopedRows.forEach((r) => {
+          const sch = r.school || 'Chưa ghi trường';
+          const cls = r.cls || 'Chưa ghi lớp';
+          const k = `${normTxt(sch)}|${normTxt(cls)}`;
+          if (!pairMap.has(k)) pairMap.set(k, { school: sch, cls, gvName: 'Tự do', gvId: r.teacherId || '' });
+        });
+        pairMap.forEach((info) => {
+          const rows = scopedRows.filter((r) => normTxt(r.cls) === normTxt(info.cls) && (!r.school || normTxt(r.school) === normTxt(info.school) || info.school === 'Chưa ghi trường'));
+          cardsData.push({ ...info, rows, removable: false });
+        });
+      } else {
+        const myClasses = getTeacherClasses(currentTeacher);
+        myClasses.forEach((cls) => {
+          const rows = scopedRows.filter((r) => normTxt(r.cls) === normTxt(cls));
+          cardsData.push({ school: currentTeacher.school, cls, gvName: currentTeacher.name, gvId: currentTeacher.id, rows, removable: true });
+        });
+      }
+
+      if (!cardsData.length) {
+        $('tcClassGrid').innerHTML = `<p style="color:var(--text-soft);padding:12px 0">Bạn chưa có lớp nào. Hãy nhập tên lớp ở ô phía trên để bắt đầu quản lý.</p>`;
+      } else {
+        $('tcClassGrid').innerHTML = cardsData.map((c) => {
+          const n = c.rows.length;
+          const avg = n ? c.rows.reduce((s, r) => s + r.totalScore, 0) / n : 0;
+          const passCnt = c.rows.filter((r) => r.totalScore >= 5).length;
+          const passPct = n ? Math.round((passCnt / n) * 100) : 0;
+          const warnCnt = c.rows.filter((r) => (r.tabSwitches || 0) > 0).length;
+          return `
+            <div class="cls-card">
+              <div class="cls-card-head">
+                <div>
+                  <div class="cls-card-title">Lớp ${esc(c.cls)}</div>
+                  <div style="font-size:0.76rem;color:var(--text-soft)">🏫 ${esc(c.school)}${admin ? ` • ${esc(c.gvName)}` : ''}</div>
+                </div>
+                ${warnCnt ? `<span class="badge danger">⚠️ ${warnCnt} tab</span>` : `<span class="badge teal">${n} bài</span>`}
+              </div>
+              <div class="cls-stats">
+                <div class="cls-stat"><small>Bài nộp</small><strong>${n}</strong></div>
+                <div class="cls-stat"><small>Điểm TB</small><strong class="${n ? (avg >= 5 ? 'score-pass' : 'score-fail') : ''}">${n ? fmt2(avg) : '—'}</strong></div>
+                <div class="cls-stat"><small>Đạt ≥ 5đ</small><strong class="score-pass">${n ? passPct + '%' : '—'}</strong></div>
+              </div>
+              <div class="cls-actions">
+                <button type="button" class="btn btn-primary btn-sm" data-cls-view="${escAttr(c.cls)}" data-sch-view="${escAttr(c.school)}">📋 Xem điểm</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-cls-link="${escAttr(c.cls)}" data-sch-link="${escAttr(c.school)}" data-gv-link="${escAttr(c.gvId)}">🔗 Link lớp</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-cls-csv="${escAttr(c.cls)}" data-sch-csv="${escAttr(c.school)}">📥 CSV</button>
+                ${c.removable ? `<button type="button" class="btn btn-secondary btn-sm cls-del-btn" data-cls-del="${escAttr(c.cls)}" title="Bỏ lớp này khỏi danh sách">🗑️</button>` : ''}
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      $('tcAdminDirectoryCard').hidden = !admin;
+      if (admin) {
+        $('tcAdminDirectoryWrap').innerHTML = `
+          <div class="tbl-wrap">
+            <table class="data-tbl">
+              <thead>
+                <tr><th>Mã ID</th><th>Giáo viên</th><th>Môn</th><th>Trường</th><th>Các lớp phụ trách</th><th>Quyền</th></tr>
+              </thead>
+              <tbody>
+                ${TEACHERS.map((t) => `
+                  <tr>
+                    <td style="font-family:var(--font-mono);font-weight:700">${esc(t.id)}</td>
+                    <td style="font-weight:700">${esc(t.name)}</td>
+                    <td>${esc(t.subject)}</td>
+                    <td>${esc(t.school)}</td>
+                    <td>${t.role === 'admin' ? '<span class="badge accent">Tất cả lớp</span>' : esc(getTeacherClasses(t).join(', '))}</td>
+                    <td><span class="badge ${t.role === 'admin' ? 'accent' : 'teal'}">${t.role === 'admin' ? 'Admin' : 'Giáo viên'}</span></td>
+                  </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>`;
+      }
+    }
+
+    $('tcClassGrid').addEventListener('click', (e) => {
+      const viewBtn = e.target.closest('[data-cls-view]');
+      if (viewBtn) {
+        sfx.tap();
+        const cls = viewBtn.dataset.clsView;
+        const sch = viewBtn.dataset.schView;
+        if (isAdminTeacher(currentTeacher) && sch && sch !== 'Chưa ghi trường') {
+          $('tcFilterSchool').value = sch;
+        }
+        $('tcFilterClass').value = cls;
+        renderTeacherTable();
+        switchTeacherTab('scores');
+        return;
+      }
+      const linkBtn = e.target.closest('[data-cls-link]');
+      if (linkBtn) {
+        sfx.select();
+        const url = buildClassInviteUrl(linkBtn.dataset.schLink, linkBtn.dataset.clsLink, linkBtn.dataset.gvLink);
+        copyTextWithToast(url, `🔗 Đã copy link thi riêng cho Lớp ${linkBtn.dataset.clsLink}!`);
+        return;
+      }
+      const csvBtn = e.target.closest('[data-cls-csv]');
+      if (csvBtn) {
+        const cls = csvBtn.dataset.clsCsv;
+        const sch = csvBtn.dataset.schCsv;
+        const rows = getTeacherScopedRows(cachedSheetRows).filter((r) =>
+          normTxt(r.cls) === normTxt(cls) && (!r.school || normTxt(r.school) === normTxt(sch) || sch === 'Chưa ghi trường')
+        );
+        exportRowsToCsv(rows, `bang-diem-lop-${cls}`);
+        return;
+      }
+      const delBtn = e.target.closest('[data-cls-del]');
+      if (delBtn && currentTeacher && !isAdminTeacher(currentTeacher)) {
+        const cls = delBtn.dataset.clsDel;
+        const next = getTeacherClasses(currentTeacher).filter((c) => normTxt(c) !== normTxt(cls));
+        setTeacherClasses(currentTeacher, next);
+        updateTeacherHeaderUI();
+        populateSchoolClassDatalists();
+        const scoped = getTeacherScopedRows(cachedSheetRows);
+        renderTeacherClassesPane(scoped);
+        renderTeacherAnalytics(scoped);
+        showToast(`Đã bỏ lớp ${cls} khỏi danh sách quản lý.`);
+      }
     });
 
     async function loadTeacherScores() {
       $('tcSyncStatus').textContent = '⏳ Đang tải bảng điểm từ Google Sheets...';
       const data = await fetchSheetRecords();
+      const scoped = getTeacherScopedRows(data.rows);
       $('tcSyncStatus').textContent = data.source === 'sheet'
-        ? `✅ Đã đồng bộ ${data.rows.length} bài nộp trực tuyến từ Google Sheets (${new Date().toLocaleTimeString('vi-VN')})`
-        : `⚠️ Chưa bật hàm doGet trong Code.gs — đang hiển thị ${data.rows.length} bài trên thiết bị này`;
-      renderTeacherAnalytics(data.rows);
+        ? `✅ Đã đồng bộ ${scoped.length} bài thuộc phạm vi quản lý (tổng ${data.rows.length} bài trên Sheets • ${new Date().toLocaleTimeString('vi-VN')})`
+        : `⚠️ Chưa cập nhật hàm doGet trong Code.gs — đang hiển thị ${scoped.length} bài trên thiết bị này`;
+      renderTeacherClassesPane(scoped);
+      renderTeacherAnalytics(scoped);
     }
 
     function renderTeacherAnalytics(rows) {
@@ -3250,14 +3988,13 @@
       const warnCnt = rows.filter((r) => (r.tabSwitches || 0) > 0).length;
 
       $('tcKpis').innerHTML = `
-        <div class="tc-kpi"><small>Tổng bài nộp</small><strong>${n}</strong><span>lượt thi ghi nhận</span></div>
+        <div class="tc-kpi"><small>Tổng bài nộp</small><strong>${n}</strong><span>trong phạm vi của bạn</span></div>
         <div class="tc-kpi"><small>Điểm trung bình</small><strong class="${avg >= 5 ? 'score-pass' : 'score-fail'}">${fmt2(avg)}</strong><span>thang điểm 10</span></div>
-        <div class="tc-kpi"><small>Điểm cao nhất</small><strong style="color:var(--teal)">${fmt2(maxS)}</strong><span>thủ khoa phòng thi</span></div>
+        <div class="tc-kpi"><small>Điểm cao nhất</small><strong style="color:var(--teal)">${fmt2(maxS)}</strong><span>thủ khoa các lớp</span></div>
         <div class="tc-kpi"><small>Tỉ lệ đạt (≥ 5đ)</small><strong class="score-pass">${passRate}%</strong><span>${passCnt}/${n} bài đạt</span></div>
         <div class="tc-kpi"><small>Cảnh báo rời tab</small><strong style="color:${warnCnt ? 'var(--danger)' : 'var(--teal)'}">${warnCnt}</strong><span>bài có chuyển tab</span></div>
       `;
 
-      // Distribution chart
       const buckets = [
         { lbl: '< 5đ (Chưa đạt)', cnt: rows.filter((r) => r.totalScore < 5).length, col: '#DC2626' },
         { lbl: '5 – 6,49đ (TB)', cnt: rows.filter((r) => r.totalScore >= 5 && r.totalScore < 6.5).length, col: '#F97316' },
@@ -3274,11 +4011,18 @@
           </div>`;
       }).join('');
 
-      // Populate class filter
+      const schSel = $('tcFilterSchool');
+      const prevSch = schSel.value;
+      const schools = [...new Set(rows.map((r) => r.school.trim()).filter(Boolean))].sort();
+      schSel.innerHTML = `<option value="all">Tất cả trường</option>` +
+        schools.map((s) => `<option value="${escAttr(s)}">${esc(s)}</option>`).join('');
+      if (schools.includes(prevSch)) schSel.value = prevSch;
+
       const clsSel = $('tcFilterClass');
       const prevCls = clsSel.value;
-      const classes = [...new Set(rows.map((r) => r.cls.trim()).filter(Boolean))].sort();
-      clsSel.innerHTML = `<option value="all">Tất cả lớp</option>` +
+      const baseClasses = isAdminTeacher(currentTeacher) ? [] : getTeacherClasses(currentTeacher);
+      const classes = [...new Set([...baseClasses, ...rows.map((r) => r.cls.trim()).filter(Boolean)])].sort();
+      clsSel.innerHTML = `<option value="all">Tất cả lớp của tôi</option>` +
         classes.map((c) => `<option value="${escAttr(c)}">Lớp ${esc(c)}</option>`).join('');
       if (classes.includes(prevCls)) clsSel.value = prevCls;
 
@@ -3287,13 +4031,15 @@
 
     function getFilteredTeacherRows() {
       const q = ($('tcSearchName').value || '').trim().toLowerCase();
+      const sch = $('tcFilterSchool').value;
       const cls = $('tcFilterClass').value;
       const scoreF = $('tcFilterScore').value;
       const sortBy = $('tcSortBy').value;
 
-      let list = cachedSheetRows.map((r, idx) => ({ ...r, _idx: idx }));
-      if (q) list = list.filter((r) => r.name.toLowerCase().includes(q) || String(r.code).toLowerCase().includes(q) || r.cls.toLowerCase().includes(q));
-      if (cls !== 'all') list = list.filter((r) => r.cls.trim() === cls);
+      let list = getTeacherScopedRows(cachedSheetRows).map((r, idx) => ({ ...r, _idx: idx }));
+      if (q) list = list.filter((r) => r.name.toLowerCase().includes(q) || String(r.code).toLowerCase().includes(q) || r.cls.toLowerCase().includes(q) || r.school.toLowerCase().includes(q));
+      if (isAdminTeacher(currentTeacher) && sch !== 'all') list = list.filter((r) => normTxt(r.school) === normTxt(sch));
+      if (cls !== 'all') list = list.filter((r) => normTxt(r.cls) === normTxt(cls));
       if (scoreF === 'pass') list = list.filter((r) => r.totalScore >= 5);
       else if (scoreF === 'fail') list = list.filter((r) => r.totalScore < 5);
       else if (scoreF === 'warn') list = list.filter((r) => (r.tabSwitches || 0) > 0);
@@ -3308,7 +4054,7 @@
     function renderTeacherTable() {
       const rows = getFilteredTeacherRows();
       if (!rows.length) {
-        $('tcTableWrap').innerHTML = `<p style="color:var(--text-soft);text-align:center;padding:22px">Không có bài nộp nào khớp bộ lọc hiện tại.</p>`;
+        $('tcTableWrap').innerHTML = `<p style="color:var(--text-soft);text-align:center;padding:22px">Chưa có bài nộp nào khớp bộ lọc hiện tại.</p>`;
         return;
       }
       $('tcTableWrap').innerHTML = `
@@ -3316,7 +4062,7 @@
           <table class="data-tbl">
             <thead>
               <tr>
-                <th>#</th><th>Thời gian nộp</th><th>Họ và tên</th><th>Lớp</th><th>Mã đề</th>
+                <th>#</th><th>Thời gian nộp</th><th>Họ và tên</th><th>Trường</th><th>Lớp</th><th>Mã đề</th>
                 <th>Tổng điểm</th><th>Phần I</th><th>Phần II</th><th>Phần III</th><th>Thời gian</th><th>Chuyển tab</th>
               </tr>
             </thead>
@@ -3326,6 +4072,7 @@
                   <td style="font-family:var(--font-mono);color:var(--text-soft)">${i + 1}</td>
                   <td style="font-size:0.8rem;color:var(--text-muted)">${esc(r.timestamp || '—')}</td>
                   <td style="font-weight:700">${esc(r.name)}</td>
+                  <td style="font-size:0.8rem;color:var(--text-muted)">${esc(r.school || '—')}</td>
                   <td>${esc(r.cls || '—')}</td>
                   <td style="font-family:var(--font-mono)">${esc(r.code || '—')}</td>
                   <td class="${r.totalScore >= 5 ? 'score-pass' : 'score-fail'}" style="font-family:var(--font-mono);font-size:0.96rem">${fmt2(r.totalScore)}</td>
@@ -3341,29 +4088,16 @@
         </div>`;
     }
 
-    ['tcSearchName', 'tcFilterClass', 'tcFilterScore', 'tcSortBy'].forEach((id) => {
+    ['tcSearchName', 'tcFilterSchool', 'tcFilterClass', 'tcFilterScore', 'tcSortBy'].forEach((id) => {
       $(id).addEventListener(id === 'tcSearchName' ? 'input' : 'change', renderTeacherTable);
     });
     $('tcRefreshBtn').addEventListener('click', () => { sfx.tap(); loadTeacherScores(); });
+    $('tcRefreshFromClsBtn').addEventListener('click', () => { sfx.tap(); loadTeacherScores(); });
 
     $('tcExportCsvBtn').addEventListener('click', () => {
-      const rows = getFilteredTeacherRows();
-      if (!rows.length) { showToast('Không có dữ liệu để xuất!'); return; }
-      const qCsv = (v) => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
-      const header = ['STT', 'Thời gian nộp', 'Họ và tên', 'Lớp', 'Mã đề', 'Tổng điểm', 'Phần I', 'Phần II', 'Phần III', 'Thời gian làm', 'Chuyển tab'];
-      const lines = [header.map(qCsv).join(',')].concat(
-        rows.map((r, i) => [i + 1, r.timestamp, r.name, r.cls, r.code, r.totalScore, r.p1, r.p2, r.p3, r.timeUsed, r.tabSwitches].map(qCsv).join(','))
-      );
-      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `bang-diem-thi-online-${new Date().toISOString().slice(0, 10)}.csv`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-      showToast('📥 Đã xuất file CSV mở được bằng Excel!');
+      exportRowsToCsv(getFilteredTeacherRows(), `bang-diem-${currentTeacher ? currentTeacher.id : 'lop'}`);
     });
 
-    // Teacher Config & JSON Editor inside Studio
     $('tcSaveCfgBtn').addEventListener('click', () => {
       const dur = Math.max(1, Math.min(180, parseInt($('tcDurationIn').value, 10) || 45));
       const maxL = Math.max(0, Math.min(20, parseInt($('tcMaxLeaveIn').value, 10) || 0));
@@ -3437,14 +4171,15 @@
     }
     $('tcPrintKeyBtn').addEventListener('click', () => window.print());
 
-    // Keep tcSlider aligned on resize
     window.addEventListener('resize', () => {
       if (currentScreenKey === 'teacher') {
         moveSlider($('tcTabs'), $('tcSlider'), $('tcTabs').querySelector('.seg-tab.on'));
       }
     });
 
-    if (teacherUnlocked) $('openEditorBtn').hidden = false;
+    applyInviteParamsFromUrl();
+    populateSchoolClassDatalists();
+    if (teacherUnlocked && currentTeacher) openTeacherStudio();
     renderStartInfo();
     checkResumeBanner();
     updateSoundUI();
