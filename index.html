@@ -2484,9 +2484,9 @@
       const code = doShuffle ? String(101 + Math.floor(Math.random() * 89)) : '100';
 
       let p1 = examConfig.part1.map((item) => {
-        const indexed = item.options.map((txt, idx) => ({ txt, isAns: idx === item.ans }));
+        const indexed = item.options.map((txt, idx) => ({ txt, isAns: idx === item.ans, o: idx }));
         const finalOpts = doShuffle ? shuffle(indexed) : indexed;
-        return { ...item, options: finalOpts.map((x) => x.txt), ans: finalOpts.findIndex((x) => x.isAns) };
+        return { ...item, options: finalOpts.map((x) => x.txt), orig: finalOpts.map((x) => x.o), ans: finalOpts.findIndex((x) => x.isAns) };
       });
       if (doShuffle) p1 = shuffle(p1);
       let p2 = examConfig.part2.map((item) => ({ ...item, items: item.items.map((x) => ({ ...x })) }));
@@ -2497,6 +2497,7 @@
       const totalSec = Math.max(60, Math.round((examConfig.durationMinutes || 45) * 60));
       session = {
         name, school, cls, teacherId: matchedTeacherId || '', code, monitor: doMonitor,
+        sid: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2)),
         startedAt: Date.now(), endAt: Date.now() + totalSec * 1000, totalSeconds: totalSec, leftSeconds: totalSec,
         tabSwitches: 0, p1, p2, p3,
         ans1: {}, ans2: {}, ans3: {}, flags: new Set()
@@ -2971,7 +2972,7 @@
       const usedSec = Math.max(1, session.totalSeconds - session.leftSeconds);
 
       const answersPayload = { p1: {}, p2: {}, p3: {} };
-      session.p1.forEach((item, i) => { if (session.ans1[i] !== undefined) answersPayload.p1[item.id] = session.ans1[i]; });
+      session.p1.forEach((item, i) => { if (session.ans1[i] !== undefined) answersPayload.p1[item.id] = item.orig ? item.orig[session.ans1[i]] : session.ans1[i]; });
       session.p2.forEach((item, i) => { if (session.ans2[i]) answersPayload.p2[item.id] = session.ans2[i]; });
       session.p3.forEach((item, i) => { if ((session.ans3[i] || '').trim() !== '') answersPayload.p3[item.id] = session.ans3[i].trim(); });
 
@@ -2982,6 +2983,8 @@
         cls: session.cls,
         teacherId: session.teacherId || '',
         code: session.code,
+        submissionId: session.sid || '',
+        ids: { p1: session.p1.map((x) => x.id), p2: session.p2.map((x) => x.id), p3: session.p3.map((x) => x.id) },
         presetKey: activePresetKey === 'phys10' ? 'phys10' : 'math10',
         answers: answersPayload,
         preventDuplicate: false,
@@ -3025,17 +3028,16 @@
 
         const p1Details = session.p1.map((item, i) => {
           const info = (backendGraded.review && backendGraded.review.p1 && backendGraded.review.p1[item.id]) || {};
-          return { item, idx: i, chosen: info.chosen, ok: !!info.ok, pts: info.pts || 0, max: sc.part1PerQuestion };
+          return { item, idx: i, chosen: session.ans1[i], ok: !!info.ok, pts: info.pts || 0, max: sc.part1PerQuestion };
         });
         const p2Details = session.p2.map((item, i) => {
           const info = (backendGraded.review && backendGraded.review.p2 && backendGraded.review.p2[item.id]) || {};
-          const userMap = {};
-          (info.subs || []).forEach((s, si) => { if (s.user !== undefined) userMap[si] = s.user; });
+          const userMap = Object.assign({}, session.ans2[i] || {});
           return { item, idx: i, userMap, rightCnt: info.rightCnt || 0, pts: info.pts || 0, max: sc.part2Scale[4] || 1 };
         });
         const p3Details = session.p3.map((item, i) => {
           const info = (backendGraded.review && backendGraded.review.p3 && backendGraded.review.p3[item.id]) || {};
-          return { item, idx: i, raw: info.raw || '', val: parseNumInput(info.raw || ''), ok: !!info.ok, pts: info.pts || 0, max: sc.part3PerQuestion };
+          return { item, idx: i, raw: session.ans3[i] || '', val: parseNumInput(session.ans3[i] || ''), ok: !!info.ok, pts: info.pts || 0, max: sc.part3PerQuestion };
         });
 
         const totalScore = backendGraded.totalScore;
@@ -3217,6 +3219,7 @@
     }
 
     function sendToGoogleSheetsIfConfigured(r) {
+      return; // bài đã gửi 1 lần ở submitToBackendAndGrade; không gửi lại điểm do máy học sinh tự tính
       $('sheetStatus').textContent = '';
       if (!APPS_SCRIPT_URL) return;
       $('sheetStatus').textContent = '⏳ Đang gửi điểm về bảng tổng hợp Google Sheets...';
