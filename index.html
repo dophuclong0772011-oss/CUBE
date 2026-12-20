@@ -4336,6 +4336,57 @@
     checkResumeBanner();
     updateSoundUI();
   })();
-  </script>
+  <script>
+(function patchExamPulseSafeAI() {
+  function normalizeAiExam(raw) {
+    var root = raw && (raw.exam || raw.data || raw.result || raw);
+    if (root && root.candidates && root.candidates[0]) {
+      var parts = (root.candidates[0].content && root.candidates[0].content.parts) || [];
+      var txt = parts.map(function (p) { return (p && p.text) || ""; }).join("").trim();
+      txt = txt.replace(/^```(?:json)?\s*|\s*```$/gi, "").trim();
+      try { root = JSON.parse(txt); } catch (_) { root = {}; }
+      if (root && (root.exam || root.data)) root = root.exam || root.data;
+    }
+    if (!root || typeof root !== "object") root = {};
+    return {
+      title: String(root.title || "Đề tạo bằng AI (nháp)").trim(),
+      subtitle: String(root.subtitle || "Kiểm tra lại trước khi phát đề").trim(),
+      badge: String(root.badge || "AI DRAFT").trim(),
+      durationMinutes: Number(root.durationMinutes) || 45,
+      scoring: root.scoring || {
+        part1PerQuestion: 0.25,
+        part2Scale: [0, 0.1, 0.25, 0.5, 1.0],
+        part3PerQuestion: 0.5
+      },
+      part1: Array.isArray(root.part1) ? root.part1 : [],
+      part2: Array.isArray(root.part2) ? root.part2 : [],
+      part3: Array.isArray(root.part3) ? root.part3 : []
+    };
+  }
+
+  var origParse = JSON.parse;
+  JSON.parse = function (text, reviver) {
+    var res = origParse.call(this, text, reviver);
+    if (res && typeof res === "object" && !Array.isArray(res) && res.title === undefined && (res.part1 || res.part2 || res.part3 || res.exam)) {
+      var norm = normalizeAiExam(res);
+      if (res.exam && typeof res.exam === "object") res.exam = norm;
+      else res.title = norm.title;
+    }
+    return res;
+  };
+
+  window.addEventListener("unhandledrejection", function (e) {
+    var msg = e && e.reason && e.reason.message ? e.reason.message : String(e.reason || "");
+    if (msg.indexOf("reading 'title'") !== -1 || msg.indexOf('reading "title"') !== -1) {
+      e.preventDefault();
+      var errEl = document.getElementById("editorErr") || document.getElementById("tcJsonErr");
+      if (errEl) {
+        errEl.textContent = "AI chưa trả về đủ cấu trúc đề (thiếu title). Hãy thử lại hoặc chụp ảnh từng trang rõ nét.";
+        errEl.hidden = false;
+      }
+    }
+  });
+})();
+</script>
 </body>
 </html>
